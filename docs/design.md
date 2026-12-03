@@ -72,7 +72,7 @@ Fairness rule: every arm generates the same number of samples per iteration (`ro
 
 ### Known risk: bf16 noise in the PPO ratio
 
-On CPU, a random weight step of ±3e-6 on the 1B SFT model changed `approxkl` by 3.9e-7 in fp32 but by 1.4e-3 under bf16. bf16 against fp32 with no step at all differs by 2.4e-3. Under bf16, the ratio and `clipfrac` can therefore partly measure rounding noise. CUDA autocast differs from CPU autocast, so the pilot measures this on the H100 (see [experiment-plan.md](experiment-plan.md)).
+On CPU, a random weight step of ±3e-6 on the 1B SFT model changed `approxkl` by 3.9e-7 in fp32 but by 1.4e-3 under bf16. bf16 against fp32 with no step at all differs by 2.4e-3. Under bf16, the ratio and `clipfrac` can therefore partly measure rounding noise. CUDA autocast differs from CPU autocast, so the pilot measures this on the A100 (see [experiment-plan.md](experiment-plan.md)).
 
 ## Defaults (Huang et al. 1B, shortened)
 

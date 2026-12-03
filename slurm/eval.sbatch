@@ -1,8 +1,9 @@
 #!/bin/bash
 #SBATCH --job-name=igpt-eval
-#SBATCH --partition=ice-gpu
+#SBATCH --partition=coc-gpu
 #SBATCH --qos=coc-ice
-#SBATCH --gres=gpu:h100:1
+#SBATCH --gres=gpu:1
+#SBATCH --constraint=A100-80GB
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH --time=02:00:00

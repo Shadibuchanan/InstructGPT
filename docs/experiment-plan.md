@@ -51,8 +51,8 @@ These numbers are estimates. The pilot replaces them with measurements.
 | Item | Estimate |
 |---|---|
 | SFT and RM | 0 GPU-h when reusing the `trl-lib` checkpoints. About 1 GPU-h each to train your own. |
-| One RL run of 131k episodes at 1B on one H100 | 4 to 8 GPU-h (estimate) |
-| Three arms with 3 seeds each | 36 to 72 GPU-h |
+| One RL run of 131k episodes at 1B on one A100 80 GB | 8 to 15 GPU-h (estimate) |
+| Three arms with 3 seeds each | 72 to 135 GPU-h |
 | Evaluating all checkpoints | about 1 GPU-h per run |
 
 On 2026-12-02 the cluster showed no GPU-hour cap, so the binding limit is queue time, not an allocation. If the queue makes the full plan too slow, cut it in this order. First, cut `total_episodes` to 32k. Second, run PPO and RLOO only. Third, drop to 2 seeds and report the result as preliminary.

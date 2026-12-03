@@ -126,6 +126,7 @@ def provenance() -> dict:
         "torch": str(torch.__version__),
         "transformers": str(transformers.__version__),
         "trl": str(trl.__version__),
+        "gpu": torch.cuda.get_device_name() if torch.cuda.is_available() else "none",
     }
 
 

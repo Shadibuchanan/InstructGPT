@@ -19,10 +19,10 @@ The `#SBATCH` lines in `slurm/*.sbatch` use the values in the "Measured" column.
 | What | Command | Measured on 2026-12-02 |
 |---|---|---|
 | Account and QOS | `sacctmgr show assoc user=$USER format=account,qos` | account `coc`, QOS `coc-ice` |
-| GPU partition | `sinfo -o "%P %l %G"` | `ice-gpu` (A100, A40, H100, H200, L40S, MI210, RTX 6000, V100) |
-| Max walltime | same | 16 h on `ice-gpu`. The `coc-ice` QOS sets no limit of its own. |
+| GPU partitions | `scontrol show partition <name>` | `coc-gpu` (A100 80 GB, A40, L40S, MI210, RTX 6000, V100), priority tier 10. `ice-gpu` (adds H100 and H200), tier 2, and its jobs can be requeued for higher tiers. `ice-bw-gpu` (RTX Pro 6000 Blackwell), tier 2. `coe-gpu` needs a College of Engineering QOS. |
+| Max walltime | same | 16 h on `coc-gpu` and `ice-gpu`. The `coc-ice` QOS sets no limit of its own. |
 | GPU-hour caps | `sacctmgr show assoc user=$USER format=grptresmins,maxtresmins` | none at the QOS or account level |
-| GRES strings | same as the partition row | lowercase, for example `gpu:h100:1` and `gpu:h200:1` |
+| GRES strings | `sinfo -o "%P %G"` | lowercase, for example `gpu:a100:1`. Node features such as `A100-80GB` select a model with `--gres=gpu:1 --constraint=A100-80GB`. |
 | Home and scratch quotas | `pace-quota` | scratch 300 GB and 1,000,000 files |
 | Scratch path | `ls -la ~/scratch` | `~/scratch` links to `/storage/ice1/8/4/sbuchanan38` |
 | `uv` module | `module avail uv` | `uv/0.9.17` (default) |
@@ -30,7 +30,7 @@ The `#SBATCH` lines in `slurm/*.sbatch` use the values in the "Measured" column.
 Two measurements affect planning:
 
 - Scratch was 97% full (291 of 300 GB), with 91% of the file quota used. The setup needs about 35 GB for models and about 8 GB for the environment. Each 1B `latest/` checkpoint with optimizer state is about 16 GB. Free about 100 GB before you run `scripts/pace_setup.sh`.
-- The H100 and H200 nodes were mostly allocated, and a 5-minute H100 test job did not start within 4.5 minutes. Jobs that are already pending, and heavy past usage, lower the priority of new jobs. Expect queue waits.
+- On 2026-12-03 every H100, H200 and A100 was allocated, and this account's fairshare was 0.005 after heavy past usage. Partition tier outranks fairshare, so the sbatch scripts use `coc-gpu` on A100 80 GB. One GPU model also keeps wall-clock comparisons between arms fair. Each run records its GPU in `config.yaml`. Expect queue waits of hours. `sbatch --test-only` prints Slurm's worst-case start estimate for a job before you submit it.
 
 If the QOS or GRES string changes, edit the `#SBATCH` lines in `slurm/rl.sbatch`, `slurm/eval.sbatch` and `slurm/trl.sbatch`. If the scratch path changes, set `SCRATCH_DIR` in `slurm/env.sh`.
 
@@ -51,7 +51,7 @@ bash scripts/pace_setup.sh
 The sbatch scripts set `HF_HUB_OFFLINE=1`, so jobs read only the cache from step 3. To learn whether compute nodes can reach the Hub, run this once:
 
 ```bash
-srun -p ice-gpu --qos=coc-ice --gres=gpu:h100:1 --time=00:05:00 curl -sI https://huggingface.co | head -1
+srun -p coc-gpu --qos=coc-ice --gres=gpu:1 --time=00:05:00 curl -sI https://huggingface.co | head -1
 ```
 
 If it prints `HTTP/2 200`, you can drop `HF_HUB_OFFLINE` from `slurm/env.sh`. Keep it if you want runs to fail loudly on a missing asset instead of downloading in the middle of a job.
@@ -61,7 +61,7 @@ If it prints `HTTP/2 200`, you can drop `HF_HUB_OFFLINE` from `slurm/env.sh`. Ke
 Before you submit an 8-hour job, run the tiny config interactively. It takes a few minutes and catches CUDA, bf16 and path problems.
 
 ```bash
-salloc -p ice-gpu --qos=coc-ice --gres=gpu:h100:1 --cpus-per-task=8 --mem=32G --time=00:30:00
+salloc -p coc-gpu --qos=coc-ice --gres=gpu:1 --constraint=A100-80GB --cpus-per-task=8 --mem=32G --time=00:30:00
 source slurm/env.sh
 "$PY" -m igpt.rl --config configs/rl/smoke.yaml device=cuda
 "$PY" -m pytest -q

@@ -10,6 +10,7 @@ export WANDB_DIR="$SCRATCH_DIR/wandb"
 export WANDB_MODE="${WANDB_MODE:-offline}"
 export HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-1}"                   # compute nodes may lack internet; assets come from scripts/download_assets.sh
 export TOKENIZERS_PARALLELISM=false
+export PYTORCH_CUDA_ALLOC_CONF="${PYTORCH_CUDA_ALLOC_CONF:-expandable_segments:True}"  # the KV cache grows one token at a time and fragments the default allocator
 export RUNS_DIR="$SCRATCH_DIR/igpt-runs"
 # Call the venv directly, not through `uv run`, so SIGUSR1 reaches the Python process.
 export PY="$UV_PROJECT_ENVIRONMENT/bin/python"

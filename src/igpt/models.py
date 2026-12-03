@@ -2,7 +2,7 @@ import contextlib
 
 import torch
 import torch.nn.functional as F
-from transformers import AutoModelForCausalLM, AutoModelForSequenceClassification, AutoTokenizer
+from transformers import AutoConfig, AutoModelForCausalLM, AutoModelForSequenceClassification, AutoTokenizer
 
 DTYPES = {"bfloat16": torch.bfloat16, "float32": torch.float32}
 
@@ -15,9 +15,20 @@ def load_tokenizer(name: str):
 
 
 def check_same_tokenizer(tok, other_model: str) -> None:
-    """Scorers read the policy's token ids directly, so they must share its vocabulary."""
+    """Scorers read the policy's token ids directly, so they must share its vocabulary.
+
+    Some scorers, such as trl-lib/pythia-6.9b-deduped-tldr-rm, ship no tokenizer files and load as a
+    tokenizer of special tokens only. For those, require the policy's model family and an embedding
+    table that covers every policy id.
+    """
+    other = load_tokenizer(other_model)
+    if set(other.get_vocab()) <= set(other.all_special_tokens):
+        ours, theirs = AutoConfig.from_pretrained(tok.name_or_path), AutoConfig.from_pretrained(other_model)
+        if theirs.model_type == ours.model_type and theirs.vocab_size >= len(tok):
+            return
+        raise ValueError(f"{other_model} ships no tokenizer and its model cannot embed the policy's ids")
     probe = "SUBREDDIT: r/relationships\nTITLE: probe\n\nTL;DR: a short check<|endoftext|>"
-    if tok(probe).input_ids != load_tokenizer(other_model)(probe).input_ids:
+    if tok(probe).input_ids != other(probe).input_ids:
         raise ValueError(f"{other_model} tokenizes differently from the policy")
 
 

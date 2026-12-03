@@ -43,3 +43,20 @@ def test_done_run_exits_zero_without_loading_anything(tmp_path):
     (run_dir / "DONE").touch()
     assert rl.main(["--config", str(arm)]) == 0
     assert not (run_dir / "config.yaml").exists()
+
+
+@pytest.mark.slow
+def test_scorer_without_tokenizer_files_is_checked_by_model_family(tmp_path):
+    from transformers import AutoConfig
+
+    from igpt.models import check_same_tokenizer, load_tokenizer
+
+    tok = load_tokenizer("EleutherAI/pythia-14m")
+    config = AutoConfig.from_pretrained("EleutherAI/pythia-14m")
+    config.save_pretrained(tmp_path / "covers")
+    check_same_tokenizer(tok, str(tmp_path / "covers"))
+
+    config.vocab_size = len(tok) - 1
+    config.save_pretrained(tmp_path / "too-small")
+    with pytest.raises(ValueError, match="ships no tokenizer"):
+        check_same_tokenizer(tok, str(tmp_path / "too-small"))

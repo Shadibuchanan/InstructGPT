@@ -255,7 +255,10 @@ def main(argv: list[str] | None = None) -> int:
         }
         if rollout.values is not None:
             row["value_mean"] = masked_mean(rollout.values, mask).item()
-        bad = [key for key, value in row.items() if isinstance(value, float) and not math.isfinite(value)]
+        if torch.cuda.is_available():
+            row["peak_mem_gib"] = torch.cuda.max_memory_allocated() / 2**30
+            torch.cuda.reset_peak_memory_stats()
+        bad =[key for key, value in row.items() if isinstance(value, float) and not math.isfinite(value)]
         with metrics_path.open("a") as f:
             f.write(json.dumps(row) + "\n")
         if wandb_run is not None:

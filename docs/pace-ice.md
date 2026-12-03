@@ -1,6 +1,6 @@
 # How to run experiments on PACE-ICE
 
-This guide takes you from a fresh PACE-ICE account to a running RL sweep. Every cluster limit in it comes from dated or secondary sources, because the current PACE docs sit behind GT SSO. Step 2 tells you how to check each one before you spend GPU hours.
+This guide takes you from a fresh PACE-ICE account to a running RL sweep. The limits in step 2 were measured on the cluster on 2026-12-02 for user `sbuchanan38`. Check them again if you use another account or a later term.
 
 ## 1. Connect
 
@@ -11,25 +11,28 @@ This guide takes you from a fresh PACE-ICE account to a running RL sweep. Every 
 	ssh <gt-username>@login-ice.pace.gatech.edu
 	```
 
-If the hostname fails, look it up on the PACE ICE page (https://pace.gatech.edu/ice-cluster) or in Open OnDemand.
 
 ## 2. Verify the limits
 
-Run these on a login node and write the answers into the table. The defaults in `slurm/*.sbatch` assume the values in the "Assumed" column.
+The `#SBATCH` lines in `slurm/*.sbatch` use the values in the "Measured" column.
 
-| What | Command | Assumed | Actual |
-|---|---|---|---|
-| Your QOS (account) | `sacctmgr show assoc user=$USER format=account,qos` | `coc-ice` | |
-| Max walltime | `sacctmgr show qos format=name,maxwall` | 8 h | |
-| GPU-hour or GPU-per-job caps | `sacctmgr show qos format=name,maxtrespu,maxtrespj,grptresmins` | 16 GPU-h per student (2023 source) | |
-| GPU types and GRES strings | `sinfo -o "%P %G %N"` | `gpu:H100:1`, `gpu:H200:1` | |
-| Home and scratch quotas | `pace-quota` | 15 GB home, 100 to 300 GB scratch | |
-| Scratch path | `ls -la ~/scratch` | `~/scratch` | |
-| `uv` module | `module avail uv` | present | |
+| What | Command | Measured on 2026-12-02 |
+|---|---|---|
+| Account and QOS | `sacctmgr show assoc user=$USER format=account,qos` | account `coc`, QOS `coc-ice` |
+| GPU partition | `sinfo -o "%P %l %G"` | `ice-gpu` (A100, A40, H100, H200, L40S, MI210, RTX 6000, V100) |
+| Max walltime | same | 16 h on `ice-gpu`. The `coc-ice` QOS sets no limit of its own. |
+| GPU-hour caps | `sacctmgr show assoc user=$USER format=grptresmins,maxtresmins` | none at the QOS or account level |
+| GRES strings | same as the partition row | lowercase, for example `gpu:h100:1` and `gpu:h200:1` |
+| Home and scratch quotas | `pace-quota` | scratch 300 GB and 1,000,000 files |
+| Scratch path | `ls -la ~/scratch` | `~/scratch` links to `/storage/ice1/8/4/sbuchanan38` |
+| `uv` module | `module avail uv` | `uv/0.9.17` (default) |
 
-If the QOS or GRES string differs, edit the `#SBATCH` lines in `slurm/rl.sbatch`, `slurm/eval.sbatch` and `slurm/trl.sbatch`. If the scratch path differs, set `SCRATCH_DIR` in `slurm/env.sh`.
+Two measurements affect planning:
 
-If the GPU-hour cap is real and cumulative, read the budget section of [experiment-plan.md](experiment-plan.md) before you submit anything, and ask the instructor about a course allocation.
+- Scratch was 97% full (291 of 300 GB), with 91% of the file quota used. The setup needs about 35 GB for models and about 8 GB for the environment. Each 1B `latest/` checkpoint with optimizer state is about 16 GB. Free about 100 GB before you run `scripts/pace_setup.sh`.
+- The H100 and H200 nodes were mostly allocated, and a 5-minute H100 test job did not start within 4.5 minutes. Jobs that are already pending, and heavy past usage, lower the priority of new jobs. Expect queue waits.
+
+If the QOS or GRES string changes, edit the `#SBATCH` lines in `slurm/rl.sbatch`, `slurm/eval.sbatch` and `slurm/trl.sbatch`. If the scratch path changes, set `SCRATCH_DIR` in `slurm/env.sh`.
 
 ## 3. Install
 
@@ -48,7 +51,7 @@ bash scripts/pace_setup.sh
 The sbatch scripts set `HF_HUB_OFFLINE=1`, so jobs read only the cache from step 3. To learn whether compute nodes can reach the Hub, run this once:
 
 ```bash
-srun --qos=coc-ice --gres=gpu:H100:1 --time=00:05:00 curl -sI https://huggingface.co | head -1
+srun -p ice-gpu --qos=coc-ice --gres=gpu:h100:1 --time=00:05:00 curl -sI https://huggingface.co | head -1
 ```
 
 If it prints `HTTP/2 200`, you can drop `HF_HUB_OFFLINE` from `slurm/env.sh`. Keep it if you want runs to fail loudly on a missing asset instead of downloading in the middle of a job.
@@ -58,7 +61,7 @@ If it prints `HTTP/2 200`, you can drop `HF_HUB_OFFLINE` from `slurm/env.sh`. Ke
 Before you submit an 8-hour job, run the tiny config interactively. It takes a few minutes and catches CUDA, bf16 and path problems.
 
 ```bash
-salloc --qos=coc-ice --gres=gpu:H100:1 --cpus-per-task=8 --mem=32G --time=00:30:00
+salloc -p ice-gpu --qos=coc-ice --gres=gpu:h100:1 --cpus-per-task=8 --mem=32G --time=00:30:00
 source slurm/env.sh
 "$PY" -m igpt.rl --config configs/rl/smoke.yaml device=cuda
 "$PY" -m pytest -q

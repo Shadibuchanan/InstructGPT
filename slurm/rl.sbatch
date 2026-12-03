@@ -1,15 +1,15 @@
 #!/bin/bash
 #SBATCH --job-name=igpt-rl
+#SBATCH --partition=ice-gpu
 #SBATCH --qos=coc-ice
-#SBATCH --gres=gpu:H100:1
+#SBATCH --gres=gpu:h100:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
-#SBATCH --time=08:00:00
+#SBATCH --time=16:00:00
 #SBATCH --signal=B:USR1@300
 #SBATCH --output=logs/%x-%j.out
 # Usage: sbatch slurm/rl.sbatch <arm> <seed> [key=value ...]
 # Example: sbatch slurm/rl.sbatch rloo 1
-# Every #SBATCH line above is an assumption until checked (docs/pace-ice.md, "Verify the limits").
 # Resubmitting is safe: the run resumes from runs/<arm>-s<seed>/latest and exits at once if DONE exists.
 
 ARM="$1"; SEED="$2"; shift 2

@@ -55,7 +55,7 @@ These numbers are estimates. The pilot replaces them with measurements.
 | Three arms with 3 seeds each | 36 to 72 GPU-h |
 | Evaluating all checkpoints | about 1 GPU-h per run |
 
-If the 16 GPU-hour student cap is real and cumulative, cut the plan in this order. First, cut `total_episodes` to 32k. Second, run PPO and RLOO only. Third, drop to 2 seeds and report the result as preliminary. Ask the instructor about a course allocation first.
+On 2026-12-02 the cluster showed no GPU-hour cap, so the binding limit is queue time, not an allocation. If the queue makes the full plan too slow, cut it in this order. First, cut `total_episodes` to 32k. Second, run PPO and RLOO only. Third, drop to 2 seeds and report the result as preliminary.
 
 ## Follow-up modifications the repo already supports
 

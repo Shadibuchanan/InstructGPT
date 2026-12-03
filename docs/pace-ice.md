@@ -107,4 +107,4 @@ Scratch is wiped at the end of the semester.
 	rsync -av --exclude 'ckpt-*' --exclude latest <gt-username>@login-ice.pace.gatech.edu:~/scratch/igpt-runs/ ./runs/
 	```
 
-Keep only the checkpoints you plan to cite. Each one is several GB.
+`slurm/eval.sbatch` already deletes every scored checkpoint except the last one of each run.

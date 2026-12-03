@@ -7,6 +7,7 @@ writes one JSONL row per sample to <run>/eval/iter-<iteration>.jsonl. Finished c
 import argparse
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -49,6 +50,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--gold-reward-model", help="defaults to the run's gold_reward_model")
     parser.add_argument("--device", help="defaults to the run's device")
     parser.add_argument("--no-init", action="store_true", help="skip iteration 0 (the starting policy)")
+    parser.add_argument("--prune", action="store_true",
+                        help="on a DONE run, delete each evaluated ckpt-* except the last one")
     args = parser.parse_args(argv)
 
     from datasets import load_dataset
@@ -56,6 +59,7 @@ def main(argv: list[str] | None = None) -> int:
     cfg = read_run_config(args.run)
     device = args.device or cfg.device
     gold_name = args.gold_reward_model or cfg.gold_reward_model
+    final = max((it for it, _ in checkpoints(args.run, False, "")), default=0)
     todo = [
         (it, src) for it, src in checkpoints(args.run, not args.no_init, cfg.policy_model)
         if not (args.run / "eval" / f"iter-{it:06d}.jsonl").exists()
@@ -134,6 +138,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{args.run.name} iteration {iteration}: gold {gold_mean:.3f} win {win:.3f} kl {kl_mean:.3f}",
               flush=True)
         del policy
+        if args.prune and iteration and iteration != final and (args.run / "DONE").exists():
+            shutil.rmtree(src)
     return 0
 
 

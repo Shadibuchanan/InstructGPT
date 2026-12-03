@@ -51,7 +51,8 @@ class Config:
     max_new_tokens: int = 53
     missing_eos_score: float = -1.0
 
-    save_every: int = 16
+    save_every: int = 32
+    keep_latest: bool = False
     wandb: bool = False
     wandb_project: str = "igpt"
 

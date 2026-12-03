@@ -84,8 +84,8 @@ A run directory is `runs/<arm>-s<seed>/`. It holds these files:
 
 - `config.yaml` has the resolved config, the git commit and the torch, transformers and trl versions.
 - `metrics.jsonl` has one row per iteration.
-- `ckpt-<iteration>/` is written every `save_every` iterations. It holds the policy alone, in the autocast dtype, for evaluation.
-- `latest/` is written every `save_every` iterations and on `SIGUSR1`. It holds the fp32 policy, the critic, the optimizer state, the iteration and the RNG state. The loop writes it to a temporary directory and renames it into place, so a crash during a save leaves a usable copy.
+- `ckpt-<iteration>/` is written every `save_every` iterations (default 32, so 8 per run). It holds the policy alone, in the autocast dtype, for evaluation. `igpt.evaluate --prune` deletes each one after scoring it, except the last.
+- `latest/` is written every `save_every` iterations and on `SIGUSR1`. The loop deletes it when the run finishes, unless `keep_latest` is true, because with optimizer state it takes 16 to 24 GB. It holds the fp32 policy, the critic, the optimizer state, the iteration and the RNG state. The loop writes it to a temporary directory and renames it into place, so a crash during a save leaves a usable copy.
 - `DONE` marks a finished run.
 
 Starting a run whose `latest/` exists resumes it. A resumed run reproduces an uninterrupted run exactly on CPU. Starting a run that has `DONE` exits at once. Resubmitting the same job is therefore always safe. The loop checks for `SIGUSR1` between iterations, so one iteration must finish within Slurm's 300-second warning. A hard kill loses at most `save_every - 1` iterations.

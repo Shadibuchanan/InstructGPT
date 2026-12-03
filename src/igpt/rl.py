@@ -278,6 +278,8 @@ def main(argv: list[str] | None = None) -> int:
             return 0
 
     (run_dir / "DONE").touch()
+    if not cfg.keep_latest:
+        shutil.rmtree(run_dir / "latest", ignore_errors=True)
     print(f"{run_dir} DONE after {cfg.num_iterations} iterations", flush=True)
     if wandb_run is not None:
         wandb_run.finish()

@@ -33,16 +33,18 @@ def test_interrupt_resume_finish_evaluate_analyze(tmp_path, monkeypatch, capsys)
     assert [m["iteration"] for m in rows] == [1, 2, 3]
     assert all(math.isfinite(v) for m in rows for v in m.values())
     assert (run / "DONE").exists() and (run / "ckpt-3").is_dir()
+    assert not (run / "latest").exists()
 
     assert rl.main(common + ["advantage=rloo", "total_episodes=24"]) == 0
     assert "already DONE" in capsys.readouterr().out
     assert len(metrics(run)) == 3
 
-    assert rl.main(common + ["advantage=ppo"]) == 0
+    assert rl.main(common + ["advantage=ppo", "keep_latest=true"]) == 0
     assert (root / "smoke-ppo-s1" / "latest" / "critic").is_dir()
 
     for name in ("smoke-rloo-s1", "smoke-ppo-s1"):
-        assert evaluate.main(["--run", str(root / name), "--num-prompts", "4", "--batch-size", "2"]) == 0
+        assert evaluate.main(["--run", str(root / name), "--num-prompts", "4", "--batch-size", "2", "--prune"]) == 0
+    assert sorted(p.name for p in (root / "smoke-ppo-s1").glob("ckpt-*")) == ["ckpt-2"]
     evals = [json.loads(line) for line in (run / "eval" / "iter-000003.jsonl").read_text().splitlines()]
     assert len(evals) == 4 and {"gold_score", "beats_reference", "kl"} <= set(evals[0])
     assert sorted(p.name for p in (run / "eval").iterdir()) == ["iter-000000.jsonl", "iter-000003.jsonl"]

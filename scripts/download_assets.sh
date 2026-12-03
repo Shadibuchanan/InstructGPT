@@ -7,7 +7,7 @@ export UV_CACHE_DIR="$SCRATCH_DIR/uv_cache"
 export UV_PROJECT_ENVIRONMENT="$SCRATCH_DIR/igpt-venv"
 # Each repo ships some weights twice (.bin and .safetensors), so fetch one complete copy only.
 # The 6.9B RM has just 1 of 3 safetensors shards, so it must load from its .bin shards.
-uv run hf download EleutherAI/pythia-14m --exclude "*.bin" "*.pt"
+uv run hf download EleutherAI/pythia-14m --exclude "*.bin" --exclude "*.pt"
 uv run hf download EleutherAI/pythia-1b-deduped --exclude "*.bin"
 uv run hf download trl-lib/pythia-1b-deduped-tldr-sft --exclude "*.bin"
 uv run hf download trl-lib/pythia-1b-deduped-tldr-rm

@@ -1,0 +1,36 @@
+[project]
+name = "igpt"
+version = "0.1.0"
+description = "InstructGPT (SFT, reward model, RL) at 1B scale on TL;DR with swappable advantage estimators"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.6",
+    "transformers",
+    "trl==1.19.0",
+    "datasets",
+    "accelerate",
+    "pyyaml",
+    "numpy",
+    "matplotlib",
+    "wandb",
+]
+
+[project.optional-dependencies]
+vllm = ["vllm>=0.30; sys_platform == 'linux'"]
+dev = ["pytest"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/igpt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: end-to-end runs that download a tiny model"]
+
+# Duplicates the dev extra so a bare `uv run pytest` installs pytest; uv syncs groups, not extras, by default.
+[dependency-groups]
+dev = ["pytest"]

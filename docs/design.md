@@ -85,10 +85,10 @@ A run directory is `runs/<arm>-s<seed>/`. It holds these files:
 - `config.yaml` has the resolved config, the git commit and the torch, transformers and trl versions.
 - `metrics.jsonl` has one row per iteration.
 - `ckpt-<iteration>/` is written every `save_every` iterations (default 32, so 8 per run). It holds the policy alone, in the autocast dtype, for evaluation. `igpt.evaluate --prune` deletes each one after scoring it, except the last.
-- `latest/` is written every `save_every` iterations and on `SIGUSR1`. The loop deletes it when the run finishes, unless `keep_latest` is true, because with optimizer state it takes 16 to 24 GB. It holds the fp32 policy, the critic, the optimizer state, the iteration and the RNG state. The loop writes it to a temporary directory and renames it into place, so a crash during a save leaves a usable copy.
+- `latest/` is written only on `SIGUSR1`, or at the end when `keep_latest` is true. With optimizer state it takes 12 GB for a critic-free arm and 24 GB for PPO, and a save briefly holds two copies, so saving it every `save_every` iterations would let a few concurrent runs fill the 300 GB scratch quota. It holds the fp32 policy, the critic, the optimizer state, the iteration and the RNG state. The loop writes it to a temporary directory and renames it into place, so a crash during a save leaves a usable copy. A finished run deletes it unless `keep_latest` is true.
 - `DONE` marks a finished run.
 
-Starting a run whose `latest/` exists resumes it. A resumed run reproduces an uninterrupted run exactly on CPU. Starting a run that has `DONE` exits at once. Resubmitting the same job is therefore always safe. The loop checks for `SIGUSR1` between iterations, so one iteration must finish within Slurm's 300-second warning. A hard kill loses at most `save_every - 1` iterations.
+Starting a run whose `latest/` exists resumes it. A resumed run reproduces an uninterrupted run exactly on CPU. Starting a run that has `DONE` exits at once. Resubmitting the same job is therefore always safe. The loop checks for `SIGUSR1` between iterations, so one iteration must finish within Slurm's 300-second warning. A hard kill without the warning, such as a node failure, loses the run back to its last `SIGUSR1` save, or to the start. On an A100 80 GB the pilot measured 157 s per PPO iteration and 90 s per RLOO iteration, so a 256-iteration run takes about 11 or 6.4 hours and fits in one 16-hour job.
 
 ## Evaluation
 

@@ -215,7 +215,6 @@ def main(argv: list[str] | None = None) -> int:
 
     prompts_per_iter = cfg.rollout_batch_size // k
     ckpt_dtype = torch.float32 if cfg.dtype == "float32" else torch.bfloat16
-    last_saved = start
     for it in range(start, cfg.num_iterations):
         t0 = time.time()
         lr_now = cfg.lr * (1.0 - it / cfg.num_iterations)
@@ -270,19 +269,18 @@ def main(argv: list[str] | None = None) -> int:
         final = done == cfg.num_iterations
         if done % cfg.save_every == 0 or final:
             save_checkpoint(run_dir, done, policy, tok, ckpt_dtype)
-            save_latest(run_dir, done, policy, critic, tok, optimizer)
-            last_saved = done
         if _stop_requested and not final:
-            if last_saved != done:
-                save_latest(run_dir, done, policy, critic, tok, optimizer)
+            save_latest(run_dir, done, policy, critic, tok, optimizer)
             print(f"stopped at iteration {done} on signal; latest/ saved", flush=True)
             if wandb_run is not None:
                 wandb_run.finish()
             return 0
 
-    (run_dir / "DONE").touch()
-    if not cfg.keep_latest:
+    if cfg.keep_latest:
+        save_latest(run_dir, cfg.num_iterations, policy, critic, tok, optimizer)
+    else:
         shutil.rmtree(run_dir / "latest", ignore_errors=True)
+    (run_dir / "DONE").touch()
     print(f"{run_dir} DONE after {cfg.num_iterations} iterations", flush=True)
     if wandb_run is not None:
         wandb_run.finish()

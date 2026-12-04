@@ -39,6 +39,6 @@ max_new_tokens: 53
 missing_eos_score: -1.0
 
 save_every: 32               # 8 evaluation checkpoints per run
-keep_latest: false          # delete the resume state (~16-24 GB) once the run is DONE
+keep_latest: false          # true: also write the resume state (12-24 GB) when the run is DONE
 wandb: false
 wandb_project: igpt

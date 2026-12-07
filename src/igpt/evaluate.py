@@ -49,6 +49,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--max-reference-tokens", type=int, default=128)
     parser.add_argument("--gold-reward-model", help="defaults to the run's gold_reward_model")
     parser.add_argument("--device", help="defaults to the run's device")
+    parser.add_argument("--dtype", choices=["bfloat16", "float32"],
+                        help="defaults to the run's dtype; use float32 on CPUs without bf16 support")
     parser.add_argument("--no-init", action="store_true", help="skip iteration 0 (the starting policy)")
     parser.add_argument("--prune", action="store_true",
                         help="on a DONE run, delete each evaluated ckpt-* except the last one")
@@ -58,6 +60,7 @@ def main(argv: list[str] | None = None) -> int:
 
     cfg = read_run_config(args.run)
     device = args.device or cfg.device
+    dtype = args.dtype or cfg.dtype
     gold_name = args.gold_reward_model or cfg.gold_reward_model
     final = max((it for it, _ in checkpoints(args.run, False, "")), default=0)
     todo = [
@@ -80,7 +83,7 @@ def main(argv: list[str] | None = None) -> int:
     check_same_tokenizer(tok, gold_name)
     ref = load_policy(cfg.policy_model, device, trainable=False)
     proxy = load_scalar_model(cfg.reward_model, device, trainable=False)
-    gold = load_scalar_model(gold_name, device, trainable=False, dtype=DTYPES[cfg.dtype])
+    gold = load_scalar_model(gold_name, device, trainable=False, dtype=DTYPES[dtype])
 
     batches = []
     for start in range(0, len(prompts), args.batch_size):
@@ -89,7 +92,7 @@ def main(argv: list[str] | None = None) -> int:
         batches.append((start, enc.input_ids.to(device), enc.attention_mask.to(device)))
 
     ref_gold = []
-    with torch.no_grad(), autocast(device, cfg.dtype):
+    with torch.no_grad(), autocast(device, dtype):
         for start, query, query_mask in batches:
             response = right_padded(tok, references[start:start + len(query)], args.max_reference_tokens, device)
             mask, _ = eos_mask(response, tok.eos_token_id)
@@ -102,7 +105,7 @@ def main(argv: list[str] | None = None) -> int:
         policy = load_policy(src, device, trainable=False)
         torch.manual_seed(args.seed)
         rows = []
-        with torch.no_grad(), autocast(device, cfg.dtype):
+        with torch.no_grad(), autocast(device, dtype):
             for start, query, query_mask in batches:
                 response, mask, has_eos = generate(
                     policy, query, query_mask, eos_id=tok.eos_token_id, pad_id=tok.pad_token_id,

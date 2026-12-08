@@ -1,0 +1,76 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-03-2026 12:29:14
+Job ID:    7509648
+User ID:   sbuchanan38
+Account:   coc
+Job name:  igpt-check
+Partition: ice-gpu
+QOS:       coc-ice
+---------------------------------------
+name, memory.total [MiB]
+NVIDIA H200, 143771 MiB
+== gold RM load
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights:   0%|          | 1/388 [00:09<1:01:55,  9.60s/it]Loading weights:  10%|▉         | 37/388 [00:10<01:09,  5.03it/s] Loading weights:  11%|█         | 43/388 [00:11<01:12,  4.77it/s]Loading weights:  12%|█▏        | 47/388 [00:12<01:10,  4.83it/s]Loading weights:  13%|█▎        | 49/388 [00:12<01:06,  5.09it/s]Loading weights:  14%|█▍        | 55/388 [00:13<00:55,  6.01it/s]Loading weights:  15%|█▌        | 59/388 [00:14<01:10,  4.68it/s]Loading weights:  16%|█▌        | 61/388 [00:15<01:17,  4.22it/s]Loading weights:  18%|█▊        | 71/388 [00:16<00:53,  5.97it/s]Loading weights:  19%|█▉        | 73/388 [00:17<01:12,  4.34it/s]Loading weights:  21%|██▏       | 83/388 [00:19<00:59,  5.13it/s]Loading weights:  22%|██▏       | 85/388 [00:19<00:55,  5.43it/s]Loading weights:  23%|██▎       | 91/388 [00:20<00:45,  6.49it/s]Loading weights:  24%|██▍       | 95/388 [00:21<01:02,  4.70it/s]Loading weights:  25%|██▌       | 97/388 [00:22<01:09,  4.16it/s]Loading weights:  28%|██▊       | 107/388 [00:23<00:47,  5.96it/s]Loading weights:  28%|██▊       | 109/388 [00:24<01:04,  4.30it/s]Loading weights:  31%|███       | 119/388 [00:26<00:52,  5.15it/s]Loading weights:  31%|███       | 121/388 [00:26<00:48,  5.46it/s]Loading weights:  33%|███▎      | 127/388 [00:27<00:40,  6.48it/s]Loading weights:  34%|███▍      | 131/388 [00:28<00:53,  4.79it/s]Loading weights:  34%|███▍      | 133/388 [00:29<00:57,  4.42it/s]Loading weights:  37%|███▋      | 143/388 [00:36<02:02,  2.00it/s]Loading weights:  37%|███▋      | 145/388 [00:37<02:01,  1.99it/s]Loading weights:  40%|███▉      | 155/388 [00:41<01:35,  2.45it/s]Loading weights:  40%|████      | 157/388 [00:45<02:24,  1.60it/s]Loading weights:  43%|████▎     | 167/388 [00:48<01:49,  2.01it/s]Loading weights:  44%|████▎     | 169/388 [00:50<01:56,  1.87it/s]Loading weights:  45%|████▌     | 175/388 [00:52<01:33,  2.28it/s]Loading weights:  46%|████▌     | 179/388 [00:55<01:57,  1.79it/s]Loading weights:  47%|████▋     | 181/388 [00:56<01:55,  1.79it/s]Loading weights:  48%|████▊     | 187/388 [00:58<01:24,  2.39it/s]Loading weights:  49%|████▉     | 191/388 [01:00<01:33,  2.11it/s]Loading weights:  50%|████▉     | 193/388 [01:04<02:10,  1.49it/s]Loading weights:  51%|█████▏    | 199/388 [01:04<01:16,  2.47it/s]Loading weights:  52%|█████▏    | 203/388 [01:07<01:32,  2.00it/s]Loading weights:  53%|█████▎    | 205/388 [01:08<01:37,  1.89it/s]Loading weights:  54%|█████▍    | 211/388 [01:10<01:15,  2.34it/s]Loading weights:  55%|█████▌    | 215/388 [01:13<01:39,  1.74it/s]Loading weights:  56%|█████▌    | 217/388 [01:15<01:37,  1.75it/s]Loading weights:  57%|█████▋    | 223/388 [01:16<01:08,  2.40it/s]Loading weights:  59%|█████▊    | 227/388 [01:18<01:14,  2.17it/s]Loading weights:  59%|█████▉    | 229/388 [01:22<01:50,  1.43it/s]Loading weights:  61%|██████    | 235/388 [01:22<01:04,  2.36it/s]Loading weights:  62%|██████▏   | 239/388 [01:25<01:16,  1.95it/s]Loading weights:  62%|██████▏   | 241/388 [01:26<01:18,  1.88it/s]Loading weights:  64%|██████▎   | 247/388 [01:28<01:00,  2.33it/s]Loading weights:  65%|██████▍   | 251/388 [01:32<01:22,  1.67it/s]Loading weights:  65%|██████▌   | 253/388 [01:33<01:19,  1.70it/s]Loading weights:  67%|██████▋   | 259/388 [01:34<00:53,  2.40it/s]Loading weights:  68%|██████▊   | 263/388 [01:37<01:00,  2.07it/s]Loading weights:  68%|██████▊   | 265/388 [01:41<01:29,  1.37it/s]Loading weights:  71%|███████   | 275/388 [01:44<00:56,  1.98it/s]Loading weights:  71%|███████▏  | 277/388 [01:45<00:58,  1.91it/s]Loading weights:  73%|███████▎  | 283/388 [01:47<00:45,  2.29it/s]Loading weights:  74%|███████▍  | 287/388 [01:51<00:59,  1.70it/s]Loading weights:  76%|███████▌  | 295/388 [01:53<00:42,  2.17it/s]Loading weights:  77%|███████▋  | 299/388 [01:56<00:46,  1.93it/s]Loading weights:  78%|███████▊  | 301/388 [01:59<00:55,  1.56it/s]Loading weights:  79%|███████▉  | 307/388 [01:59<00:34,  2.37it/s]Loading weights:  80%|████████  | 311/388 [02:02<00:35,  2.16it/s]Loading weights:  81%|████████  | 313/388 [02:04<00:44,  1.70it/s]Loading weights:  82%|████████▏ | 319/388 [02:05<00:29,  2.38it/s]Loading weights:  83%|████████▎ | 323/388 [02:09<00:36,  1.77it/s]Loading weights:  84%|████████▍ | 325/388 [02:10<00:33,  1.87it/s]Loading weights:  85%|████████▌ | 331/388 [02:11<00:23,  2.42it/s]Loading weights:  86%|████████▋ | 335/388 [02:14<00:27,  1.94it/s]Loading weights:  87%|████████▋ | 337/388 [02:17<00:33,  1.54it/s]Loading weights:  88%|████████▊ | 343/388 [02:17<00:17,  2.58it/s]Loading weights:  89%|████████▉ | 347/388 [02:20<00:19,  2.12it/s]Loading weights:  90%|████████▉ | 349/388 [02:22<00:23,  1.65it/s]Loading weights:  91%|█████████▏| 355/388 [02:23<00:13,  2.43it/s]Loading weights:  93%|█████████▎| 359/388 [02:27<00:17,  1.64it/s]Loading weights:  93%|█████████▎| 361/388 [02:28<00:14,  1.87it/s]Loading weights:  95%|█████████▍| 367/388 [02:29<00:08,  2.44it/s]Loading weights:  96%|█████████▌| 371/388 [02:32<00:08,  1.95it/s]Loading weights:  96%|█████████▌| 373/388 [02:35<00:10,  1.46it/s]Loading weights:  99%|█████████▊| 383/388 [02:37<00:02,  2.49it/s]Loading weights:  99%|█████████▉| 385/388 [02:39<00:01,  2.22it/s]Loading weights: 100%|██████████| 388/388 [02:39<00:00,  2.44it/s]
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/transformers/models/gpt_neox/modeling_gpt_neox.py", line 497, in forward
+    outputs: BaseModelOutputWithPast = self.gpt_neox(
+                                       ^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 287, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/transformers/models/gpt_neox/modeling_gpt_neox.py", line 347, in forward
+    hidden_states = layer(
+                    ^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/transformers/modeling_layers.py", line 111, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/transformers/models/gpt_neox/modeling_gpt_neox.py", line 249, in forward
+    attn_output, _ = self.attention(
+                     ^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/transformers/models/gpt_neox/modeling_gpt_neox.py", line 195, in forward
+    qkv = self.query_key_value(hidden_states).view(hidden_shape).transpose(1, 2)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: cannot reshape tensor of 0 elements into shape [1, 0, -1, 384] because the unspecified dimension size -1 can be any value and is ambiguous
+---------------------------------------
+Begin Slurm Epilog: Dec-03-2026 12:35:28
+Job ID:        7509648
+User ID:       sbuchanan38
+Account:       coc
+Job name:      igpt-check
+Resources:     cpu=8,gres/gpu:h200=1,mem=64G,node=1
+Rsrc Used:     cput=00:50:00,vmem=0,walltime=00:06:15,mem=40072496K,energy_used=0
+Partition:     ice-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-017-9-0
+---------------------------------------

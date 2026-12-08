@@ -1,0 +1,285 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-03-2026 14:21:06
+Job ID:    7512720
+User ID:   sbuchanan38
+Account:   coc
+Job name:  igpt-check
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+name, memory.total [MiB]
+NVIDIA L40S, 46068 MiB
+== gold RM load
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights:   0%|          | 1/388 [00:09<1:01:12,  9.49s/it]Loading weights:  10%|▉         | 37/388 [00:09<01:08,  5.13it/s] Loading weights:  11%|█         | 43/388 [00:11<01:11,  4.82it/s]Loading weights:  12%|█▏        | 47/388 [00:12<01:09,  4.88it/s]Loading weights:  13%|█▎        | 49/388 [00:12<01:05,  5.14it/s]Loading weights:  14%|█▍        | 55/388 [00:13<00:54,  6.14it/s]Loading weights:  15%|█▌        | 59/388 [00:14<01:10,  4.69it/s]Loading weights:  16%|█▌        | 61/388 [00:15<01:17,  4.23it/s]Loading weights:  18%|█▊        | 71/388 [00:16<00:52,  5.98it/s]Loading weights:  19%|█▉        | 73/388 [00:17<01:12,  4.37it/s]Loading weights:  21%|██▏       | 83/388 [00:19<00:58,  5.24it/s]Loading weights:  22%|██▏       | 85/388 [00:19<00:55,  5.49it/s]Loading weights:  23%|██▎       | 91/388 [00:19<00:45,  6.55it/s]Loading weights:  24%|██▍       | 95/388 [00:21<01:01,  4.77it/s]Loading weights:  25%|██▌       | 97/388 [00:22<01:07,  4.32it/s]Loading weights:  28%|██▊       | 107/388 [00:23<00:46,  6.08it/s]Loading weights:  28%|██▊       | 109/388 [00:24<01:03,  4.37it/s]Loading weights:  31%|███       | 119/388 [00:26<00:51,  5.21it/s]Loading weights:  31%|███       | 121/388 [00:26<00:48,  5.48it/s]Loading weights:  33%|███▎      | 127/388 [00:26<00:40,  6.49it/s]Loading weights:  34%|███▍      | 131/388 [00:28<00:52,  4.87it/s]Loading weights:  34%|███▍      | 133/388 [00:28<00:56,  4.49it/s]Loading weights:  37%|███▋      | 143/388 [00:38<02:20,  1.75it/s]Loading weights:  37%|███▋      | 145/388 [00:38<02:12,  1.84it/s]Loading weights:  40%|███▉      | 155/388 [00:41<01:35,  2.44it/s]Loading weights:  40%|████      | 157/388 [00:45<02:18,  1.66it/s]Loading weights:  42%|████▏     | 163/388 [00:45<01:31,  2.47it/s]Loading weights:  43%|████▎     | 167/388 [00:49<01:59,  1.84it/s]Loading weights:  44%|████▎     | 169/388 [00:49<01:50,  1.99it/s]Loading weights:  45%|████▌     | 175/388 [00:51<01:25,  2.49it/s]Loading weights:  46%|████▌     | 179/388 [00:55<02:00,  1.73it/s]Loading weights:  47%|████▋     | 181/388 [00:57<02:10,  1.58it/s]Loading weights:  48%|████▊     | 187/388 [00:57<01:17,  2.59it/s]Loading weights:  49%|████▉     | 191/388 [01:00<01:27,  2.24it/s]Loading weights:  50%|████▉     | 193/388 [01:03<02:11,  1.48it/s]Loading weights:  51%|█████▏    | 199/388 [01:04<01:19,  2.38it/s]Loading weights:  52%|█████▏    | 203/388 [01:07<01:44,  1.78it/s]Loading weights:  53%|█████▎    | 205/388 [01:08<01:32,  1.99it/s]Loading weights:  54%|█████▍    | 211/388 [01:10<01:18,  2.26it/s]Loading weights:  55%|█████▌    | 215/388 [01:15<01:54,  1.51it/s]Loading weights:  56%|█████▌    | 217/388 [01:17<02:04,  1.37it/s]Loading weights:  57%|█████▋    | 223/388 [01:18<01:21,  2.02it/s]Loading weights:  59%|█████▊    | 227/388 [01:20<01:27,  1.83it/s]Loading weights:  59%|█████▉    | 229/388 [01:24<02:06,  1.26it/s]Loading weights:  61%|██████    | 235/388 [01:25<01:18,  1.95it/s]Loading weights:  62%|██████▏   | 239/388 [01:29<01:35,  1.56it/s]Loading weights:  62%|██████▏   | 241/388 [01:30<01:29,  1.65it/s]Loading weights:  64%|██████▎   | 247/388 [01:32<01:09,  2.02it/s]Loading weights:  65%|██████▍   | 251/388 [01:36<01:27,  1.57it/s]Loading weights:  65%|██████▌   | 253/388 [01:38<01:38,  1.38it/s]Loading weights:  67%|██████▋   | 259/388 [01:39<01:00,  2.13it/s]Loading weights:  68%|██████▊   | 263/388 [01:41<01:03,  1.98it/s]Loading weights:  68%|██████▊   | 265/388 [01:45<01:29,  1.38it/s]Loading weights:  70%|██████▉   | 271/388 [01:46<00:55,  2.09it/s]Loading weights:  71%|███████   | 275/388 [01:50<01:11,  1.57it/s]Loading weights:  71%|███████▏  | 277/388 [01:51<01:04,  1.73it/s]Loading weights:  73%|███████▎  | 283/388 [01:53<00:51,  2.02it/s]Loading weights:  74%|███████▍  | 287/388 [01:56<00:59,  1.70it/s]Loading weights:  74%|███████▍  | 289/388 [01:57<00:58,  1.68it/s]Loading weights:  76%|███████▌  | 295/388 [02:00<00:47,  1.96it/s]Loading weights:  77%|███████▋  | 299/388 [02:02<00:48,  1.82it/s]Loading weights:  78%|███████▊  | 301/388 [02:05<01:00,  1.43it/s]Loading weights:  79%|███████▉  | 307/388 [02:06<00:39,  2.07it/s]Loading weights:  80%|████████  | 311/388 [02:09<00:39,  1.94it/s]Loading weights:  81%|████████  | 313/388 [02:11<00:46,  1.61it/s]Loading weights:  82%|████████▏ | 319/388 [02:13<00:33,  2.04it/s]Loading weights:  83%|████████▎ | 323/388 [02:16<00:38,  1.71it/s]Loading weights:  84%|████████▍ | 325/388 [02:17<00:37,  1.66it/s]Loading weights:  85%|████████▌ | 331/388 [02:20<00:28,  2.01it/s]Loading weights:  86%|████████▋ | 335/388 [02:22<00:27,  1.90it/s]Loading weights:  87%|████████▋ | 337/388 [02:25<00:36,  1.41it/s]Loading weights:  88%|████████▊ | 343/388 [02:27<00:22,  1.98it/s]Loading weights:  89%|████████▉ | 347/388 [02:29<00:22,  1.86it/s]Loading weights:  90%|████████▉ | 349/388 [02:31<00:25,  1.55it/s]Loading weights:  91%|█████████▏| 355/388 [02:34<00:18,  1.80it/s]Loading weights:  93%|█████████▎| 359/388 [02:38<00:19,  1.49it/s]Loading weights:  93%|█████████▎| 361/388 [02:38<00:16,  1.64it/s]Loading weights:  95%|█████████▍| 367/388 [02:41<00:11,  1.91it/s]Loading weights:  96%|█████████▌| 371/388 [02:43<00:09,  1.84it/s]Loading weights:  96%|█████████▌| 373/388 [02:47<00:11,  1.32it/s]Loading weights:  98%|█████████▊| 379/388 [02:47<00:04,  2.12it/s]Loading weights:  99%|█████████▊| 383/388 [02:49<00:02,  2.20it/s]Loading weights:  99%|█████████▉| 385/388 [02:50<00:01,  2.06it/s]Loading weights: 100%|██████████| 388/388 [02:50<00:00,  2.27it/s]
+gold load ok 208.2 s, tokens 23 logit 0.546875
+== smoke
+Using the latest cached version of the dataset since trl-lib/tldr couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /home/hice1/sbuchanan38/scratch/hf_cache/datasets/trl-lib___tldr/default/0.0.0/21233da376667088e6eb1ce4ce19ed832c2935d3 (last modified on Thu Dec  3 01:35:51 2026).
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights:   1%|▏         | 1/76 [00:01<01:34,  1.26s/it]Loading weights:   3%|▎         | 2/76 [00:01<00:53,  1.38it/s]Loading weights: 100%|██████████| 76/76 [00:01<00:00, 47.21it/s]
+Loading weights:   0%|          | 0/76 [00:00<?, ?it/s]Loading weights: 100%|██████████| 76/76 [00:00<00:00, 5867.13it/s]
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 6697.31it/s]
+[transformers] [1mGPTNeoXForSequenceClassification LOAD REPORT[0m from: EleutherAI/pythia-14m
+Key              | Status     | 
+-----------------+------------+-
+embed_out.weight | UNEXPECTED | 
+score.weight     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Loading weights:   0%|          | 0/75 [00:00<?, ?it/s]Loading weights: 100%|██████████| 75/75 [00:00<00:00, 7930.14it/s]
+[transformers] [1mGPTNeoXForSequenceClassification LOAD REPORT[0m from: EleutherAI/pythia-14m
+Key              | Status     | 
+-----------------+------------+-
+embed_out.weight | UNEXPECTED | 
+score.weight     | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+iteration=1 episodes=8 lr=3e-06 score=-1 raw_score=-0.6919 eos_frac=0 kl=2.682e-06 return=-1 response_length=16 adv_mean=0 adv_abs_mean=0.8111 pg_loss=-0.04883 entropy=2.419 approxkl=0.02058 clipfrac=0.1328 ratio=1.009 vf_loss=1.528 vf_clipfrac=0.3711 time_rollout=5.276 time_update=2.218 value_mean=-0.7023
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.87it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  7.85it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 17.80it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 29.20it/s]
+iteration=2 episodes=16 lr=1.5e-06 score=-1 raw_score=-0.09524 eos_frac=0 kl=0.085 return=-1.004 response_length=16 adv_mean=-7.451e-09 adv_abs_mean=0.8313 pg_loss=-0.01728 entropy=2.415 approxkl=0.00127 clipfrac=0.01172 ratio=0.9998 vf_loss=1.273 vf_clipfrac=0.04297 time_rollout=0.09252 time_update=0.1462 value_mean=-0.4904
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  8.25it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  8.24it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00, 16.25it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  9.71it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  9.70it/s]
+runs/check/smoke-ppo-s1 DONE after 2 iterations
+== ppo 4 iterations bfloat16
+Using the latest cached version of the dataset since trl-lib/tldr couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /home/hice1/sbuchanan38/scratch/hf_cache/datasets/trl-lib___tldr/default/0.0.0/21233da376667088e6eb1ce4ce19ed832c2935d3 (last modified on Thu Dec  3 01:35:51 2026).
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights:   1%|          | 1/196 [00:08<26:07,  8.04s/it]Loading weights:   1%|          | 2/196 [00:08<11:06,  3.43s/it]Loading weights:  26%|██▌       | 50/196 [00:08<00:13, 10.53it/s]Loading weights:  29%|██▊       | 56/196 [00:09<00:11, 11.72it/s]Loading weights:  31%|███       | 60/196 [00:09<00:11, 12.03it/s]Loading weights:  35%|███▍      | 68/196 [00:09<00:09, 13.21it/s]Loading weights:  37%|███▋      | 72/196 [00:10<00:09, 13.30it/s]Loading weights:  38%|███▊      | 75/196 [00:10<00:08, 14.07it/s]Loading weights:  41%|████      | 80/196 [00:10<00:06, 17.07it/s]Loading weights:  43%|████▎     | 84/196 [00:10<00:07, 15.44it/s]Loading weights:  44%|████▍     | 87/196 [00:10<00:07, 14.01it/s]Loading weights:  47%|████▋     | 92/196 [00:11<00:05, 17.85it/s]Loading weights:  49%|████▉     | 96/196 [00:11<00:06, 16.11it/s]Loading weights:  51%|█████     | 99/196 [00:11<00:06, 14.30it/s]Loading weights:  53%|█████▎    | 104/196 [00:11<00:05, 16.13it/s]Loading weights:  55%|█████▌    | 108/196 [00:12<00:05, 15.50it/s]Loading weights:  56%|█████▌    | 110/196 [00:12<00:05, 14.41it/s]Loading weights:  59%|█████▉    | 116/196 [00:12<00:05, 15.01it/s]Loading weights:  61%|██████    | 120/196 [00:12<00:04, 16.14it/s]Loading weights:  62%|██████▏   | 122/196 [00:13<00:05, 12.82it/s]Loading weights:  65%|██████▌   | 128/196 [00:13<00:05, 11.92it/s]Loading weights:  67%|██████▋   | 132/196 [00:13<00:04, 14.55it/s]Loading weights:  71%|███████▏  | 140/196 [00:14<00:03, 18.34it/s]Loading weights:  73%|███████▎  | 144/196 [00:14<00:03, 14.27it/s]Loading weights:  78%|███████▊  | 152/196 [00:14<00:02, 19.77it/s]Loading weights:  80%|███████▉  | 156/196 [00:15<00:02, 16.89it/s]Loading weights:  81%|████████  | 159/196 [00:15<00:02, 13.82it/s]Loading weights:  84%|████████▎ | 164/196 [00:15<00:02, 15.90it/s]Loading weights:  86%|████████▌ | 168/196 [00:16<00:02, 13.33it/s]Loading weights:  90%|████████▉ | 176/196 [00:16<00:01, 17.13it/s]Loading weights:  92%|█████████▏| 180/196 [00:16<00:00, 16.09it/s]Loading weights:  93%|█████████▎| 182/196 [00:17<00:01, 13.46it/s]Loading weights:  98%|█████████▊| 192/196 [00:17<00:00, 20.09it/s]Loading weights:  99%|█████████▉| 195/196 [00:17<00:00, 20.61it/s]Loading weights: 100%|██████████| 196/196 [00:17<00:00, 11.20it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights:  16%|█▋        | 32/196 [00:00<00:00, 316.62it/s]Loading weights:  50%|█████     | 98/196 [00:00<00:00, 507.83it/s]Loading weights:  90%|████████▉ | 176/196 [00:00<00:00, 614.82it/s]Loading weights: 100%|██████████| 196/196 [00:00<00:00, 598.24it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights: 100%|██████████| 196/196 [00:00<00:00, 41081.58it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights: 100%|██████████| 196/196 [00:00<00:00, 46416.55it/s]
+[W1203 14:28:47.952186343 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 538968064 bytes (free: 515440640, total: 47751888896).
+[W1203 14:28:47.215966021 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 541065216 bytes (free: 530120704, total: 47751888896).
+[W1203 14:28:47.257974345 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 541065216 bytes (free: 20512768, total: 47751888896).
+[W1203 14:28:47.303267717 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 541065216 bytes (free: 14221312, total: 47751888896).
+[W1203 14:28:47.350243793 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 541065216 bytes (free: 7929856, total: 47751888896).
+[W1203 14:28:48.397639469 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 541065216 bytes (free: 1638400, total: 47751888896).
+[W1203 14:28:48.447217893 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 541065216 bytes (free: 536412160, total: 47751888896).
+[W1203 14:28:48.596765232 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 543162368 bytes (free: 530120704, total: 47751888896).
+[W1203 14:28:48.640384813 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 543162368 bytes (free: 525926400, total: 47751888896).
+[W1203 14:28:48.675862079 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 543162368 bytes (free: 521732096, total: 47751888896).
+[W1203 14:28:48.704075361 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 543162368 bytes (free: 517537792, total: 47751888896).
+[W1203 14:28:48.741041432 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 543162368 bytes (free: 513343488, total: 47751888896).
+[W1203 14:28:48.777492221 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 543162368 bytes (free: 509149184, total: 47751888896).
+[W1203 14:28:48.810067252 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 543162368 bytes (free: 504954880, total: 47751888896).
+[W1203 14:28:48.847317176 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 543162368 bytes (free: 500760576, total: 47751888896).
+[W1203 14:28:48.997078393 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 545259520 bytes (free: 496566272, total: 47751888896).
+[W1203 14:28:48.024675930 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 545259520 bytes (free: 490274816, total: 47751888896).
+[W1203 14:28:48.062304601 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 545259520 bytes (free: 488177664, total: 47751888896).
+[W1203 14:28:48.081334741 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 545259520 bytes (free: 486080512, total: 47751888896).
+[W1203 14:28:48.098612387 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 545259520 bytes (free: 483983360, total: 47751888896).
+[W1203 14:28:48.113353443 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 545259520 bytes (free: 481886208, total: 47751888896).
+[W1203 14:28:48.130348965 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 545259520 bytes (free: 479789056, total: 47751888896).
+[W1203 14:28:48.149378801 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 545259520 bytes (free: 477691904, total: 47751888896).
+[W1203 14:28:48.167359082 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 545259520 bytes (free: 475594752, total: 47751888896).
+[W1203 14:28:48.186403355 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 545259520 bytes (free: 473497600, total: 47751888896).
+[W1203 14:28:48.205361437 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 545259520 bytes (free: 471400448, total: 47751888896).
+[W1203 14:28:48.222663160 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 545259520 bytes (free: 469303296, total: 47751888896).
+[W1203 14:28:48.237458583 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 545259520 bytes (free: 467206144, total: 47751888896).
+[W1203 14:28:48.256380195 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 545259520 bytes (free: 465108992, total: 47751888896).
+[W1203 14:28:48.274372306 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 545259520 bytes (free: 463011840, total: 47751888896).
+[W1203 14:28:48.301598570 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 545259520 bytes (free: 460914688, total: 47751888896).
+[W1203 14:28:49.424731148 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 547356672 bytes (free: 458817536, total: 47751888896).
+[W1203 14:28:49.449084603 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 547356672 bytes (free: 456720384, total: 47751888896).
+[W1203 14:28:49.463852121 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 547356672 bytes (free: 454623232, total: 47751888896).
+[W1203 14:28:49.489372955 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 547356672 bytes (free: 452526080, total: 47751888896).
+[W1203 14:28:49.510317614 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 547356672 bytes (free: 450428928, total: 47751888896).
+[W1203 14:28:49.529329963 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 547356672 bytes (free: 448331776, total: 47751888896).
+[W1203 14:28:49.546606789 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 547356672 bytes (free: 446234624, total: 47751888896).
+[W1203 14:28:49.561313309 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 547356672 bytes (free: 444137472, total: 47751888896).
+[W1203 14:28:49.579375918 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 547356672 bytes (free: 442040320, total: 47751888896).
+[W1203 14:28:49.599427604 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 547356672 bytes (free: 439943168, total: 47751888896).
+[W1203 14:28:49.618371261 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 547356672 bytes (free: 437846016, total: 47751888896).
+[W1203 14:28:49.637415503 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 547356672 bytes (free: 435748864, total: 47751888896).
+[W1203 14:28:49.656384361 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 547356672 bytes (free: 433651712, total: 47751888896).
+[W1203 14:28:49.674638206 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 547356672 bytes (free: 431554560, total: 47751888896).
+[W1203 14:28:49.689350424 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 547356672 bytes (free: 429457408, total: 47751888896).
+[W1203 14:28:49.707388758 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 547356672 bytes (free: 427360256, total: 47751888896).
+[W1203 14:28:49.846160045 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 549453824 bytes (free: 425263104, total: 47751888896).
+[W1203 14:28:49.886767442 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 549453824 bytes (free: 418971648, total: 47751888896).
+[W1203 14:28:49.928577568 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 549453824 bytes (free: 414777344, total: 47751888896).
+[W1203 14:28:49.965656331 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 549453824 bytes (free: 410583040, total: 47751888896).
+[W1203 14:28:49.996450023 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 549453824 bytes (free: 406388736, total: 47751888896).
+[W1203 14:28:49.030555095 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 549453824 bytes (free: 402194432, total: 47751888896).
+[W1203 14:28:49.066364815 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 549453824 bytes (free: 398000128, total: 47751888896).
+[W1203 14:28:49.100757122 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 549453824 bytes (free: 393805824, total: 47751888896).
+[W1203 14:28:49.139385822 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 549453824 bytes (free: 389611520, total: 47751888896).
+[W1203 14:28:49.263246086 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 551550976 bytes (free: 387514368, total: 47751888896).
+[W1203 14:28:49.291221718 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 551550976 bytes (free: 383320064, total: 47751888896).
+[W1203 14:28:49.336335764 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 551550976 bytes (free: 379125760, total: 47751888896).
+[W1203 14:28:49.378568799 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 551550976 bytes (free: 374931456, total: 47751888896).
+[W1203 14:28:50.417851406 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 551550976 bytes (free: 370737152, total: 47751888896).
+[W1203 14:28:50.450642552 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 551550976 bytes (free: 366542848, total: 47751888896).
+[W1203 14:28:50.485812518 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 551550976 bytes (free: 362348544, total: 47751888896).
+[W1203 14:28:50.522470238 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 551550976 bytes (free: 358154240, total: 47751888896).
+[W1203 14:28:50.678157182 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 553648128 bytes (free: 353959936, total: 47751888896).
+[W1203 14:28:50.701485043 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 553648128 bytes (free: 347668480, total: 47751888896).
+[W1203 14:28:50.740845253 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 553648128 bytes (free: 343474176, total: 47751888896).
+[W1203 14:28:50.783045454 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 553648128 bytes (free: 339279872, total: 47751888896).
+[W1203 14:28:50.826505180 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 553648128 bytes (free: 335085568, total: 47751888896).
+[W1203 14:28:50.859930780 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 553648128 bytes (free: 330891264, total: 47751888896).
+[W1203 14:28:50.891475523 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 553648128 bytes (free: 326696960, total: 47751888896).
+[W1203 14:28:50.927379467 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 553648128 bytes (free: 322502656, total: 47751888896).
+[W1203 14:28:50.082977740 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 555745280 bytes (free: 318308352, total: 47751888896).
+[W1203 14:28:50.108518430 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 555745280 bytes (free: 312016896, total: 47751888896).
+[W1203 14:28:50.131656123 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 555745280 bytes (free: 309919744, total: 47751888896).
+[W1203 14:28:50.146337850 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 555745280 bytes (free: 307822592, total: 47751888896).
+[W1203 14:28:50.165906787 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 555745280 bytes (free: 305725440, total: 47751888896).
+[W1203 14:28:50.191368433 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 555745280 bytes (free: 303628288, total: 47751888896).
+[W1203 14:28:50.209861530 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 555745280 bytes (free: 301531136, total: 47751888896).
+[W1203 14:28:50.235374263 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 555745280 bytes (free: 299433984, total: 47751888896).
+[W1203 14:28:50.256326854 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 555745280 bytes (free: 297336832, total: 47751888896).
+[W1203 14:28:50.275355638 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 555745280 bytes (free: 295239680, total: 47751888896).
+[W1203 14:28:50.292633701 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 555745280 bytes (free: 293142528, total: 47751888896).
+[W1203 14:28:50.307314185 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 555745280 bytes (free: 291045376, total: 47751888896).
+[W1203 14:28:50.325299930 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 555745280 bytes (free: 288948224, total: 47751888896).
+[W1203 14:28:50.344345591 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 555745280 bytes (free: 286851072, total: 47751888896).
+[W1203 14:28:50.363328538 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 555745280 bytes (free: 284753920, total: 47751888896).
+[W1203 14:28:51.504814403 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 557842432 bytes (free: 282656768, total: 47751888896).
+[W1203 14:28:51.536351697 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 557842432 bytes (free: 276365312, total: 47751888896).
+[W1203 14:28:51.570806487 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 557842432 bytes (free: 272171008, total: 47751888896).
+[W1203 14:28:51.603903706 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 557842432 bytes (free: 267976704, total: 47751888896).
+[W1203 14:28:51.647045897 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 557842432 bytes (free: 263782400, total: 47751888896).
+[W1203 14:28:51.693375155 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 557842432 bytes (free: 259588096, total: 47751888896).
+[W1203 14:28:51.727683060 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 557842432 bytes (free: 255393792, total: 47751888896).
+[W1203 14:28:51.758381541 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 557842432 bytes (free: 251199488, total: 47751888896).
+[W1203 14:28:51.803225820 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 557842432 bytes (free: 247005184, total: 47751888896).
+[W1203 14:28:51.929124968 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 559939584 bytes (free: 244908032, total: 47751888896).
+[W1203 14:28:51.962308701 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 559939584 bytes (free: 240713728, total: 47751888896).
+[W1203 14:28:51.997721327 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 559939584 bytes (free: 236519424, total: 47751888896).
+[W1203 14:28:51.029853758 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 559939584 bytes (free: 232325120, total: 47751888896).
+[W1203 14:28:51.072204476 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 559939584 bytes (free: 228130816, total: 47751888896).
+[W1203 14:28:51.115320312 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 559939584 bytes (free: 223936512, total: 47751888896).
+[W1203 14:28:51.153849445 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 559939584 bytes (free: 219742208, total: 47751888896).
+[W1203 14:28:51.183294775 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 559939584 bytes (free: 215547904, total: 47751888896).
+[W1203 14:28:51.340240116 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 562036736 bytes (free: 211353600, total: 47751888896).
+[W1203 14:28:51.369148088 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 562036736 bytes (free: 205062144, total: 47751888896).
+[W1203 14:28:52.411482571 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 562036736 bytes (free: 200867840, total: 47751888896).
+[W1203 14:28:52.445710068 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 562036736 bytes (free: 196673536, total: 47751888896).
+[W1203 14:28:52.478357311 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 562036736 bytes (free: 192479232, total: 47751888896).
+[W1203 14:28:52.505402705 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 562036736 bytes (free: 190382080, total: 47751888896).
+[W1203 14:28:52.523100774 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 562036736 bytes (free: 188284928, total: 47751888896).
+[W1203 14:28:52.549390194 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 562036736 bytes (free: 186187776, total: 47751888896).
+[W1203 14:28:52.570450933 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 562036736 bytes (free: 184090624, total: 47751888896).
+[W1203 14:28:52.590336099 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 562036736 bytes (free: 181993472, total: 47751888896).
+[W1203 14:28:52.607628676 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 562036736 bytes (free: 179896320, total: 47751888896).
+[W1203 14:28:52.622456525 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 562036736 bytes (free: 177799168, total: 47751888896).
+[W1203 14:28:52.648710932 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 562036736 bytes (free: 175702016, total: 47751888896).
+[W1203 14:28:52.775577220 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 564133888 bytes (free: 173604864, total: 47751888896).
+[W1203 14:28:52.797438749 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 564133888 bytes (free: 171507712, total: 47751888896).
+[W1203 14:28:52.815369073 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 564133888 bytes (free: 169410560, total: 47751888896).
+[W1203 14:28:52.836353035 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 564133888 bytes (free: 167313408, total: 47751888896).
+[W1203 14:28:52.857311224 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 564133888 bytes (free: 165216256, total: 47751888896).
+[W1203 14:28:52.874440138 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 564133888 bytes (free: 163119104, total: 47751888896).
+[W1203 14:28:52.894657430 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 564133888 bytes (free: 161021952, total: 47751888896).
+[W1203 14:28:52.909405121 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 564133888 bytes (free: 158924800, total: 47751888896).
+[W1203 14:28:52.928385506 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 564133888 bytes (free: 156827648, total: 47751888896).
+[W1203 14:28:52.945401091 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 564133888 bytes (free: 154730496, total: 47751888896).
+[W1203 14:28:52.966358382 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 564133888 bytes (free: 152633344, total: 47751888896).
+[W1203 14:28:52.984897643 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 564133888 bytes (free: 150536192, total: 47751888896).
+[W1203 14:28:52.010404970 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 564133888 bytes (free: 148439040, total: 47751888896).
+[W1203 14:28:52.031367507 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 564133888 bytes (free: 146341888, total: 47751888896).
+[W1203 14:28:52.050347645 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 564133888 bytes (free: 144244736, total: 47751888896).
+[W1203 14:28:52.067623962 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 564133888 bytes (free: 142147584, total: 47751888896).
+[W1203 14:28:52.202819029 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 566231040 bytes (free: 140050432, total: 47751888896).
+[W1203 14:28:52.227269765 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 566231040 bytes (free: 133758976, total: 47751888896).
+[W1203 14:28:52.227417921 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 566231040 bytes (free: 133758976, total: 47751888896).
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/hice1/sbuchanan38/InstructGPT/src/igpt/rl.py", line 290, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/hice1/sbuchanan38/InstructGPT/src/igpt/rl.py", line 230, in main
+    rollout, raw_score, has_eos = collect(policy, ref, rm, critic, query, query_mask, group_ids, cfg,
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/InstructGPT/src/igpt/rollout.py", line 73, in collect
+    r, m, e = generate(
+              ^^^^^^^^^
+  File "/home/hice1/sbuchanan38/InstructGPT/src/igpt/rollout.py", line 46, in generate
+    out = policy.generate(input_ids=query, attention_mask=query_mask, generation_config=gen)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 3000, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/transformers/generation/utils.py", line 3228, in _sample
+    outputs = model_forward(**model_inputs, return_dict=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 943, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/transformers/models/gpt_neox/modeling_gpt_neox.py", line 433, in forward
+    outputs: BaseModelOutputWithPast = self.gpt_neox(
+                                       ^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 287, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/transformers/models/gpt_neox/modeling_gpt_neox.py", line 347, in forward
+    hidden_states = layer(
+                    ^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/transformers/modeling_layers.py", line 111, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/transformers/models/gpt_neox/modeling_gpt_neox.py", line 249, in forward
+    attn_output, _ = self.attention(
+                     ^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/transformers/models/gpt_neox/modeling_gpt_neox.py", line 203, in forward
+    key_states, value_states = layer_past.update(key_states, value_states, self.layer_idx)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/transformers/cache_utils.py", line 1535, in update
+    keys, values = self.layers[layer_idx].update(key_states, value_states, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hice1/sbuchanan38/scratch/igpt-venv/lib/python3.12/site-packages/transformers/cache_utils.py", line 135, in update
+    self.keys = torch.cat([self.keys, key_states], dim=-2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 540.00 MiB. GPU 0 has a total capacity of 44.47 GiB of which 127.56 MiB is free. Including non-PyTorch memory, this process has 44.34 GiB memory in use. Of the allocated memory 32.92 GiB is allocated by PyTorch, and 10.92 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+---------------------------------------
+Begin Slurm Epilog: Dec-03-2026 14:28:54
+Job ID:        7512720
+User ID:       sbuchanan38
+Account:       coc
+Job name:      igpt-check
+Resources:     cpu=8,gres/gpu:l40s=1,mem=64G,node=1
+Rsrc Used:     cput=01:02:32,vmem=0,walltime=00:07:49,mem=40043280K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-004-23-0
+---------------------------------------

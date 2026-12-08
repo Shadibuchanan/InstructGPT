@@ -14,6 +14,7 @@ The research behind the choice of modification is in [docs/research/report.md](d
 | `scripts/` | Cluster setup and asset download |
 | `tests/` | Estimator tests and a CPU smoke test |
 | `docs/` | Design, experiment plan, PACE-ICE guide, research report and notes |
+| `results/` | Metrics, gold-RM scoring and analysis of every finished run. [results/README.md](results/README.md) lists what is done and what is missing. |
 
 ## Install
 

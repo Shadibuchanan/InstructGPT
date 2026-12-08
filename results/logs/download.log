@@ -1,0 +1,45 @@
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:04,  1.42it/s]Fetching 8 files: 100%|██████████| 8/8 [00:01<00:00,  7.00it/s]Fetching 8 files: 100%|██████████| 8/8 [00:01<00:00,  6.10it/s]
+[32m✓ Downloaded[0m
+  path: /storage/ice1/8/4/sbuchanan38/hf_cache/hub/models--EleutherAI--pythia-14m/snapshots/cf967c0a9a04383db6f7b1108d86b2962634b4ac
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:00,  6.04it/s]Fetching 7 files:  71%|███████▏  | 5/7 [00:00<00:00, 21.50it/s]Fetching 7 files: 100%|██████████| 7/7 [00:07<00:00,  1.12s/it]
+[32m✓ Downloaded[0m
+  path: /storage/ice1/8/4/sbuchanan38/hf_cache/hub/models--EleutherAI--pythia-1b-deduped/snapshots/7199d8fc61a6d565cd1f3c62bf11525b563e13b2
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:01,  4.49it/s]Fetching 7 files: 100%|██████████| 7/7 [00:08<00:00,  1.26s/it]Fetching 7 files: 100%|██████████| 7/7 [00:08<00:00,  1.21s/it]
+[32m✓ Downloaded[0m
+  path: /storage/ice1/8/4/sbuchanan38/hf_cache/hub/models--trl-lib--pythia-1b-deduped-tldr-sft/snapshots/b4a250bce4fb42608af5c7057b88f50306235281
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:00,  7.10it/s]Fetching 6 files:  83%|████████▎ | 5/6 [00:00<00:00, 20.44it/s]Fetching 6 files: 100%|██████████| 6/6 [00:12<00:00,  2.16s/it]
+[32m✓ Downloaded[0m
+  path: /storage/ice1/8/4/sbuchanan38/hf_cache/hub/models--trl-lib--pythia-1b-deduped-tldr-rm/snapshots/eea158eaddc32faefedeaffbfd5c9cd35df15ea9
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  14%|█▍        | 1/7 [00:00<00:00,  7.21it/s]Fetching 7 files:  71%|███████▏  | 5/7 [01:03<00:27, 13.50s/it]Fetching 7 files:  86%|████████▌ | 6/7 [01:27<00:15, 15.86s/it]Fetching 7 files: 100%|██████████| 7/7 [01:27<00:00, 12.45s/it]
+[32m✓ Downloaded[0m
+  path: /storage/ice1/8/4/sbuchanan38/hf_cache/hub/models--trl-lib--pythia-6.9b-deduped-tldr-rm/snapshots/622ba4f3ef4563a8388186fb66e40574e9ce4f85
+Generating train split:   0%|          | 0/116722 [00:00<?, ? examples/s]Generating train split:   1%|          | 1000/116722 [00:01<03:37, 531.70 examples/s]Generating train split:  35%|███▌      | 41000/116722 [00:02<00:02, 27662.79 examples/s]Generating train split:  75%|███████▍  | 87000/116722 [00:02<00:00, 60617.40 examples/s]Generating train split:  95%|█████████▌| 111000/116722 [00:02<00:00, 75025.81 examples/s]Generating train split: 100%|██████████| 116722/116722 [00:02<00:00, 46917.19 examples/s]
+Generating validation split:   0%|          | 0/6447 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 6447/6447 [00:00<00:00, 74528.57 examples/s]
+Generating test split:   0%|          | 0/6553 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 6553/6553 [00:00<00:00, 86270.53 examples/s]
+trl-lib/tldr DatasetDict({
+    train: Dataset({
+        features: ['prompt', 'completion'],
+        num_rows: 116722
+    })
+    validation: Dataset({
+        features: ['prompt', 'completion'],
+        num_rows: 6447
+    })
+    test: Dataset({
+        features: ['prompt', 'completion'],
+        num_rows: 6553
+    })
+})
+Generating train split:   0%|          | 0/92858 [00:00<?, ? examples/s]Generating train split:  31%|███       | 29000/92858 [00:00<00:00, 160265.97 examples/s]Generating train split:  55%|█████▍    | 51000/92858 [00:00<00:00, 186363.34 examples/s]Generating train split:  81%|████████  | 75000/92858 [00:00<00:00, 204291.37 examples/s]Generating train split: 100%|██████████| 92858/92858 [00:00<00:00, 215231.58 examples/s]
+Generating validation split:   0%|          | 0/86086 [00:00<?, ? examples/s]Generating validation split:  36%|███▌      | 31000/86086 [00:00<00:00, 204640.77 examples/s]Generating validation split:  87%|████████▋ | 75000/86086 [00:00<00:00, 259506.28 examples/s]Generating validation split: 100%|██████████| 86086/86086 [00:00<00:00, 257602.31 examples/s]
+trl-lib/tldr-preference DatasetDict({
+    train: Dataset({
+        features: ['prompt', 'chosen', 'rejected'],
+        num_rows: 92858
+    })
+    validation: Dataset({
+        features: ['prompt', 'chosen', 'rejected'],
+        num_rows: 86086
+    })
+})
+33G	/home/hice1/sbuchanan38/scratch/hf_cache

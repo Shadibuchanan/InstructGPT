@@ -27,3 +27,15 @@ def test_paired_reports_per_prompt_gap_and_length_bins(tmp_path):
     assert "| rloo - ppo | 1 | +1.000 [+1.000, +1.000] | +0.250 [" in text
     assert "| ppo seed 1 - seed 2 | 1 | +0.000 [+0.000, +0.000] |" in text
     assert "| rloo | 8 | 0.50 (1) | 1.20 (1) | 3.00 (2) |" in text
+
+
+def test_runs_sharing_a_seed_average_per_prompt(tmp_path):
+    lengths = [30, 30, 30, 30]
+    write_eval(tmp_path, "rloo-s1", "rloo", 1, 8, [0.0, 2.0, 4.0, 6.0], lengths)
+    write_eval(tmp_path, "rloo-s1-pace", "rloo", 1, 8, [2.0, 2.0, 2.0, 2.0], lengths)
+
+    (row,) = analyze.summarize(analyze.load_rows(tmp_path), n_boot=200, seed=0)
+
+    assert (row["seeds"], row["prompts"]) == (1, 4)
+    assert row["gold_score"] == 2.5
+    assert row["gold_score_lo"] >= 1.5 and row["gold_score_hi"] <= 3.5

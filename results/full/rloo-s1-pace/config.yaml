@@ -1,0 +1,47 @@
+name: rloo
+advantage: rloo
+seed: 1
+runs_dir: runs
+policy_model: trl-lib/pythia-1b-deduped-tldr-sft
+reward_model: trl-lib/pythia-1b-deduped-tldr-rm
+critic_model: trl-lib/pythia-1b-deduped-tldr-rm
+gold_reward_model: trl-lib/pythia-6.9b-deduped-tldr-rm
+dataset: trl-lib/tldr
+train_split: train
+eval_split: validation
+max_prompt_length: 512
+max_train_prompts: 0
+device: cuda
+dtype: bfloat16
+gradient_checkpointing: true
+total_episodes: 131072
+rollout_batch_size: 512
+k: 4
+num_mini_batches: 4
+ppo_epochs: 4
+generation_batch_size: 128
+forward_batch_size: 64
+train_micro_batch_size: 16
+lr: 3.0e-06
+adam_eps: 1.0e-05
+max_grad_norm: 0.0
+cliprange: 0.2
+vf_coef: 0.1
+cliprange_value: 0.2
+gamma: 1.0
+lam: 0.95
+kl_coef: 0.05
+grpo_eps: 0.0001
+temperature: 0.7
+max_new_tokens: 53
+missing_eos_score: -1.0
+save_every: 32
+keep_latest: false
+wandb: false
+wandb_project: igpt
+provenance:
+  git_commit: ab3b380cab1e27c288d3ccf7ea64469a3fe07493
+  torch: 2.14.0+cu130
+  transformers: 5.22.2
+  trl: 1.19.0
+  gpu: NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 2g.48gb

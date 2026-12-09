@@ -55,9 +55,10 @@ def summarize(table, n_boot: int, seed: int) -> list[dict]:
     out = []
     for (arm, iteration), by_seed in sorted(table.items()):
         row = {"arm": arm, "iteration": iteration, "seeds": len(by_seed),
-               "prompts": int(np.mean([len(v) for v in by_seed.values()]))}
-        for name, get in METRICS.items():
-            per_seed = [np.array([get(r) for r in rows], dtype=float) for rows in by_seed.values()]
+               "prompts": int(np.mean([len({r["prompt_index"] for r in v}) for v in by_seed.values()]))}
+        for name in METRICS:
+            # Runs that share a seed are averaged per prompt, so a repeated run is not resampled as extra prompts.
+            per_seed = [np.array(list(per_prompt({0: rows}, name).values())) for rows in by_seed.values()]
             row[name], row[f"{name}_lo"], row[f"{name}_hi"] = two_level_bootstrap(per_seed, n_boot, rng)
         out.append(row)
     return out

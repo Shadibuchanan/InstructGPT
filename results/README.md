@@ -9,7 +9,7 @@ These are the outputs of every finished run. PPO and the pilot ran on PACE-ICE. 
 | `<run>/config.yaml` | The resolved config, with provenance (git commit, GPU, torch, transformers and trl versions). |
 | `<run>/metrics.jsonl` | One row per training iteration, scored by the proxy RM the policy trains against. |
 | `<run>/eval/iter-*.jsonl` | Gold-RM scoring of each checkpoint on 256 validation prompts. Each row holds one prompt's response, its gold and proxy scores, its KL to the SFT policy, and whether it beats the human reference summary. |
-| `*/analysis/` | Output of `python -m igpt.analyze`: `table.md`, `summary.csv` (every checkpoint) and `gold_vs_kl.png`. |
+| `*/analysis/` | Output of `python -m igpt.analyze`: `table.md`, `summary.csv` (every checkpoint), `paired.md` (each arm against PPO on the same prompts, and gold score by response length) and `gold_vs_kl.png`. |
 | `logs/` | Slurm logs of every job, including the failed ones. |
 
 ## How the scoring was run
@@ -42,6 +42,8 @@ Final checkpoints, iteration 256, with 95% bootstrap confidence intervals:
 
 - PPO, 2 seeds: gold score 4.31 → 7.58 and win rate against the reference 20% → 81% at KL 23.5. The gold score levels off after about iteration 128. Seeds agree within the confidence intervals.
 - At matched samples, PPO has the highest point estimates of gold score and win rate, at the lowest KL. The confidence intervals of all three arms overlap. RLOO and Dr. GRPO have one seed each, so their intervals cover prompt variance only, not seed variance.
+- Compared prompt by prompt (`full/analysis/paired.md`), Dr. GRPO scores 0.26 gold [0.10, 0.42] and 6.2 win-rate points [1.8, 10.7] below PPO. RLOO scores 0.17 gold [0.01, 0.34] below PPO, and its win rate is within 1.2 points. The two PPO seeds differ by 0.13 gold [−0.05, 0.31] from each other, so seed variance is as large as the RLOO gap. With one seed, the RLOO gap may be seed noise. The Dr. GRPO gap is larger than PPO's seed gap, but a second seed is needed to confirm it.
+- The gain over SFT is not a length effect. Responses grow from 33 to about 39 tokens, but within every length bin PPO beats SFT by about 3 gold points, for example 7.59 against 4.48 at 30 to 39 tokens (`full/analysis/paired.md`).
 - RLOO and Dr. GRPO end at a KL 1.4 and 2.4 higher than PPO. At a similar KL the arms are close: RLOO's final checkpoint (KL 25.0, gold 7.41) matches PPO's iteration 128 (KL 25.1, gold 7.38).
 - Early in training PPO leads by more. At iteration 32, PPO reaches gold 6.83 at KL 17.3, RLOO 6.36 at KL 17.1, and Dr. GRPO 6.65 at KL 19.6.
 - Pilot at 8,192 samples, 1 seed each: RLOO reaches gold 5.87, win rate 44.5% at KL 5.8. PPO reaches gold 5.79, win rate 43.8% at KL 6.6. The differences are within the confidence intervals.

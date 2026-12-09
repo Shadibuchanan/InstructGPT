@@ -2,7 +2,8 @@
 
 Aggregates every <run>/eval/iter-*.jsonl under the root by arm and iteration. Confidence intervals come from a
 two-level bootstrap: resample seeds, then prompts within each drawn seed. Writes summary.csv (every arm and
-iteration), table.md (each arm's last evaluated iteration next to iteration 0) and gold_vs_kl.png.
+iteration), table.md (each arm's last evaluated iteration next to iteration 0), paired.md (each arm against PPO on
+the same prompts, and gold score by response length) and gold_vs_kl.png.
 """
 
 import argparse
@@ -83,6 +84,63 @@ def write_table(summary: list[dict], path: Path) -> str:
     return text
 
 
+def per_prompt(by_seed: dict[int, list[dict]], metric: str) -> dict[int, float]:
+    """prompt_index -> metric averaged over seeds."""
+    values = defaultdict(list)
+    for rows in by_seed.values():
+        for r in rows:
+            values[r["prompt_index"]].append(METRICS[metric](r))
+    return {i: float(np.mean(v)) for i, v in values.items()}
+
+
+def paired_diff(a: dict[int, list[dict]], b: dict[int, list[dict]], metric: str, n_boot: int,
+                rng: np.random.Generator) -> str:
+    pa, pb = per_prompt(a, metric), per_prompt(b, metric)
+    diff = np.array([pa[i] - pb[i] for i in sorted(pa.keys() & pb.keys())])
+    low, high = np.percentile(diff[rng.integers(len(diff), size=(n_boot, len(diff)))].mean(1), [2.5, 97.5])
+    return f"{diff.mean():+.3f} [{low:+.3f}, {high:+.3f}]"
+
+
+def write_paired(table, n_boot: int, seed: int, path: Path, baseline: str = "ppo") -> str | None:
+    last = {}
+    for arm, iteration in table:
+        last[arm] = max(iteration, last.get(arm, iteration))
+    if baseline not in last:
+        return None
+    rng = np.random.default_rng(seed)
+    base = table[(baseline, last[baseline])]
+    arms = sorted(last, key=arm_sort_key)
+    pairs = [(f"{arm} - {baseline}", table[(arm, last[arm])], base) for arm in arms if arm != baseline]
+    seeds = sorted(base)
+    pairs += [(f"{baseline} seed {s} - seed {t}", {s: base[s]}, {t: base[t]}) for s, t in zip(seeds, seeds[1:])]
+    lines = [
+        f"Per-prompt difference at each arm's last iteration, each arm averaged over its seeds. The 95% CI resamples "
+        f"prompts only, so it leaves out seed variance; the {baseline} seed-vs-seed rows show how large that is.",
+        "",
+        "| comparison | seeds | gold_score diff | win_rate diff |",
+        "|---|---|---|---|",
+    ]
+    for label, a, b in pairs:
+        cells = [paired_diff(a, b, m, n_boot, rng) for m in ("gold_score", "win_rate")]
+        lines.append(f"| {label} | {len(a)} | " + " | ".join(cells) + " |")
+
+    bins = [(0, 30), (30, 40), (40, None)]
+    labels = [f"{lo}-{hi - 1}" if hi else f">= {lo}" for lo, hi in bins]
+    lines += ["", "Mean gold score by response length in tokens (responses), pooled over seeds.", "",
+              "| arm | iteration | " + " | ".join(labels) + " |", "|---" * (len(bins) + 2) + "|"]
+    keys = [(baseline, 0)] if (baseline, 0) in table else []
+    for key in keys + [(arm, last[arm]) for arm in arms]:
+        rows = [r for rs in table[key].values() for r in rs]
+        cells = []
+        for lo, hi in bins:
+            gold = [r["gold_score"] for r in rows if r["length"] >= lo and (hi is None or r["length"] < hi)]
+            cells.append(f"{np.mean(gold):.2f} ({len(gold)})" if gold else "-")
+        lines.append(f"| {key[0]} | {key[1]} | " + " | ".join(cells) + " |")
+    text = "\n".join(lines) + "\n"
+    path.write_text(text)
+    return text
+
+
 def plot(summary: list[dict], path: Path) -> None:
     import matplotlib
 
@@ -137,8 +195,11 @@ def main(argv: list[str] | None = None) -> int:
         writer.writeheader()
         writer.writerows(summary)
     print(write_table(summary, out / "table.md"))
+    paired = write_paired(table, args.n_boot, args.seed, out / "paired.md")
+    if paired:
+        print(paired)
     plot(summary, out / "gold_vs_kl.png")
-    print(f"wrote {out / 'summary.csv'}, {out / 'table.md'}, {out / 'gold_vs_kl.png'}")
+    print(f"wrote {out / 'summary.csv'}, {out / 'table.md'}, {out / 'paired.md'}, {out / 'gold_vs_kl.png'}")
     return 0
 
 

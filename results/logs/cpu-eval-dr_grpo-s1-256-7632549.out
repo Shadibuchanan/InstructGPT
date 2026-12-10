@@ -1,0 +1,29 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-08-2026 11:26:00
+Job ID:    7632549
+User ID:   sbuchanan38
+Account:   coc
+Job name:  cpu-eval-dr_grpo-s1-256
+Partition: coc-cpu
+QOS:       coc-ice
+---------------------------------------
+Using the latest cached version of the dataset since trl-lib/tldr couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /home/hice1/sbuchanan38/scratch/hf_cache/datasets/trl-lib___tldr/default/0.0.0/21233da376667088e6eb1ce4ce19ed832c2935d3 (last modified on Thu Dec  3 01:35:51 2026).
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights:   1%|          | 1/196 [00:01<03:59,  1.23s/it]Loading weights:  29%|██▊       | 56/196 [00:01<00:02, 56.40it/s]Loading weights:  42%|████▏     | 82/196 [00:01<00:01, 66.22it/s]Loading weights:  51%|█████     | 100/196 [00:01<00:01, 67.79it/s]Loading weights:  58%|█████▊    | 114/196 [00:02<00:01, 69.05it/s]Loading weights:  64%|██████▍   | 126/196 [00:02<00:00, 75.89it/s]Loading weights:  70%|███████   | 138/196 [00:02<00:00, 75.87it/s]Loading weights:  76%|███████▌  | 149/196 [00:02<00:00, 68.90it/s]Loading weights:  84%|████████▎ | 164/196 [00:02<00:00, 76.97it/s]Loading weights:  89%|████████▉ | 174/196 [00:02<00:00, 78.35it/s]Loading weights:  93%|█████████▎| 183/196 [00:03<00:00, 69.27it/s]Loading weights: 100%|██████████| 196/196 [00:03<00:00, 64.29it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights: 100%|██████████| 196/196 [00:00<00:00, 27569.12it/s]
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 28296.04it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights:   1%|          | 1/196 [00:05<16:31,  5.08s/it]Loading weights:  24%|██▍       | 48/196 [00:05<00:12, 11.99it/s]Loading weights:  28%|██▊       | 55/196 [00:05<00:11, 12.46it/s]Loading weights:  31%|███       | 60/196 [00:06<00:10, 13.13it/s]Loading weights:  33%|███▎      | 64/196 [00:06<00:09, 14.40it/s]Loading weights:  35%|███▍      | 68/196 [00:06<00:08, 15.29it/s]Loading weights:  37%|███▋      | 72/196 [00:06<00:07, 16.66it/s]Loading weights:  38%|███▊      | 75/196 [00:06<00:06, 18.04it/s]Loading weights:  41%|████      | 80/196 [00:06<00:05, 21.70it/s]Loading weights:  43%|████▎     | 84/196 [00:07<00:05, 20.55it/s]Loading weights:  44%|████▍     | 87/196 [00:07<00:05, 19.58it/s]Loading weights:  47%|████▋     | 92/196 [00:07<00:04, 22.81it/s]Loading weights:  49%|████▉     | 96/196 [00:07<00:04, 22.07it/s]Loading weights:  51%|█████     | 99/196 [00:07<00:04, 19.56it/s]Loading weights:  55%|█████▌    | 108/196 [00:08<00:04, 18.51it/s]Loading weights:  59%|█████▉    | 116/196 [00:08<00:03, 20.23it/s]Loading weights:  61%|██████    | 120/196 [00:09<00:05, 14.86it/s]Loading weights:  62%|██████▏   | 122/196 [00:09<00:05, 14.25it/s]Loading weights:  65%|██████▌   | 128/196 [00:09<00:04, 14.84it/s]Loading weights:  68%|██████▊   | 134/196 [00:10<00:03, 16.60it/s]Loading weights:  71%|███████▏  | 140/196 [00:10<00:02, 19.59it/s]Loading weights:  73%|███████▎  | 144/196 [00:10<00:03, 16.21it/s]Loading weights:  78%|███████▊  | 152/196 [00:10<00:01, 23.30it/s]Loading weights:  80%|███████▉  | 156/196 [00:11<00:01, 20.57it/s]Loading weights:  81%|████████  | 159/196 [00:11<00:01, 19.77it/s]Loading weights:  86%|████████▌ | 168/196 [00:11<00:01, 23.43it/s]Loading weights:  87%|████████▋ | 171/196 [00:11<00:01, 18.86it/s]Loading weights:  92%|█████████▏| 180/196 [00:12<00:00, 24.70it/s]Loading weights:  96%|█████████▌| 188/196 [00:12<00:00, 26.04it/s]Loading weights:  98%|█████████▊| 192/196 [00:12<00:00, 23.63it/s]Loading weights: 100%|██████████| 196/196 [00:12<00:00, 15.56it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPTNeoXTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+dr_grpo-s1 iteration 256: gold 7.391 win 0.781 kl 24.364
+---------------------------------------
+Begin Slurm Epilog: Dec-08-2026 12:02:12
+Job ID:        7632549
+User ID:       sbuchanan38
+Account:       coc
+Job name:      cpu-eval-dr_grpo-s1-256
+Resources:     cpu=24,mem=96G,node=1
+Rsrc Used:     cput=14:28:48,vmem=0,walltime=00:36:12,mem=46087848K,energy_used=0
+Partition:     coc-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-007-22-1
+---------------------------------------

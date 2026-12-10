@@ -1,0 +1,23 @@
+# CPU smoke test: tiny model as policy, RM, critic and gold RM; 2 iterations of 8 samples.
+# The RM score head is randomly initialized, so rewards are noise. Pick the arm with advantage=<name>.
+base: base.yaml
+name: "smoke-{advantage}"
+runs_dir: runs/smoke
+policy_model: EleutherAI/pythia-14m
+reward_model: EleutherAI/pythia-14m
+gold_reward_model: EleutherAI/pythia-14m
+max_train_prompts: 64
+max_prompt_length: 128
+device: cpu
+dtype: float32
+gradient_checkpointing: false
+total_episodes: 16
+rollout_batch_size: 8
+k: 2
+num_mini_batches: 2
+ppo_epochs: 2
+generation_batch_size: 8
+forward_batch_size: 8
+train_micro_batch_size: 2
+max_new_tokens: 16
+save_every: 1

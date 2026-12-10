@@ -1,0 +1,44 @@
+# Shared by every arm. Huang et al. (2024) 1B TL;DR settings, shortened to 256 iterations.
+policy_model: trl-lib/pythia-1b-deduped-tldr-sft
+reward_model: trl-lib/pythia-1b-deduped-tldr-rm
+critic_model: ""            # empty: initialize the critic from reward_model
+gold_reward_model: trl-lib/pythia-6.9b-deduped-tldr-rm
+dataset: trl-lib/tldr
+train_split: train
+eval_split: validation
+max_prompt_length: 512
+
+runs_dir: runs
+seed: 1
+device: ""                  # empty: cuda if available, else cpu
+dtype: bfloat16             # autocast dtype; weights stay fp32 (the gold RM in evaluate loads in this dtype)
+gradient_checkpointing: true
+
+total_episodes: 131072
+rollout_batch_size: 512
+k: 4                        # samples per prompt, used only by grouped estimators
+num_mini_batches: 4
+ppo_epochs: 4
+generation_batch_size: 128
+forward_batch_size: 64
+train_micro_batch_size: 16
+
+lr: 3.0e-6
+adam_eps: 1.0e-5
+max_grad_norm: 0.0
+cliprange: 0.2
+vf_coef: 0.1
+cliprange_value: 0.2
+gamma: 1.0
+lam: 0.95
+kl_coef: 0.05
+grpo_eps: 1.0e-4
+
+temperature: 0.7
+max_new_tokens: 53
+missing_eos_score: -1.0
+
+save_every: 32               # 8 evaluation checkpoints per run
+keep_latest: false          # true: also write the resume state (12-24 GB) when the run is DONE
+wandb: false
+wandb_project: igpt

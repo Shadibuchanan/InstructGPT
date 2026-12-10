@@ -1,0 +1,51 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-03-2026 22:33:30
+Job ID:    7509650
+User ID:   sbuchanan38
+Account:   coc
+Job name:  igpt-rl
+Partition: coc-gpu
+QOS:       coc-ice
+---------------------------------------
+Using the latest cached version of the dataset since trl-lib/tldr couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /home/hice1/sbuchanan38/scratch/hf_cache/datasets/trl-lib___tldr/default/0.0.0/21233da376667088e6eb1ce4ce19ed832c2935d3 (last modified on Thu Dec  3 01:35:51 2026).
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights:   1%|          | 1/196 [00:07<23:21,  7.19s/it]Loading weights:  26%|██▌       | 50/196 [00:07<00:15,  9.13it/s]Loading weights:  29%|██▉       | 57/196 [00:07<00:13, 10.57it/s]Loading weights:  33%|███▎      | 64/196 [00:08<00:12, 10.75it/s]Loading weights:  35%|███▌      | 69/196 [00:08<00:10, 12.20it/s]Loading weights:  38%|███▊      | 74/196 [00:09<00:11, 10.98it/s]Loading weights:  43%|████▎     | 84/196 [00:09<00:08, 13.22it/s]Loading weights:  44%|████▍     | 87/196 [00:09<00:08, 12.96it/s]Loading weights:  49%|████▉     | 96/196 [00:10<00:06, 14.30it/s]Loading weights:  51%|█████     | 99/196 [00:10<00:06, 14.85it/s]Loading weights:  55%|█████▌    | 108/196 [00:11<00:05, 15.35it/s]Loading weights:  56%|█████▌    | 110/196 [00:11<00:06, 13.24it/s]Loading weights:  61%|██████    | 120/196 [00:11<00:04, 16.43it/s]Loading weights:  62%|██████▏   | 122/196 [00:12<00:04, 14.99it/s]Loading weights:  65%|██████▌   | 128/196 [00:12<00:03, 18.25it/s]Loading weights:  67%|██████▋   | 132/196 [00:12<00:04, 14.65it/s]Loading weights:  71%|███████▏  | 140/196 [00:12<00:03, 18.51it/s]Loading weights:  73%|███████▎  | 144/196 [00:13<00:03, 16.51it/s]Loading weights:  74%|███████▍  | 146/196 [00:13<00:03, 13.36it/s]Loading weights:  80%|███████▉  | 156/196 [00:13<00:02, 19.07it/s]Loading weights:  81%|████████  | 159/196 [00:14<00:02, 16.17it/s]Loading weights:  84%|████████▎ | 164/196 [00:14<00:01, 18.48it/s]Loading weights:  86%|████████▌ | 168/196 [00:14<00:01, 14.98it/s]Loading weights:  90%|████████▉ | 176/196 [00:15<00:01, 19.58it/s]Loading weights:  92%|█████████▏| 180/196 [00:15<00:00, 18.70it/s]Loading weights:  93%|█████████▎| 183/196 [00:15<00:00, 14.92it/s]Loading weights:  98%|█████████▊| 192/196 [00:15<00:00, 20.31it/s]Loading weights:  99%|█████████▉| 195/196 [00:16<00:00, 21.38it/s]Loading weights: 100%|██████████| 196/196 [00:16<00:00, 12.23it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights:   1%|          | 1/196 [00:00<00:26,  7.46it/s]Loading weights:  38%|███▊      | 74/196 [00:00<00:00, 374.77it/s]Loading weights:  65%|██████▌   | 128/196 [00:00<00:00, 441.80it/s]Loading weights:  90%|████████▉ | 176/196 [00:00<00:00, 455.81it/s]Loading weights: 100%|██████████| 196/196 [00:00<00:00, 429.89it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights: 100%|██████████| 196/196 [00:00<00:00, 33841.74it/s]
+iteration=1 episodes=512 lr=3e-06 score=2.148 raw_score=2.203 eos_frac=0.9785 kl=0 return=2.148 response_length=32.56 adv_mean=-0.01786 adv_abs_mean=1.137 pg_loss=-0.02375 entropy=1.162 approxkl=0.01744 clipfrac=0.1323 ratio=1.001 time_rollout=38.69 time_update=68.43
+iteration=2 episodes=1024 lr=2.813e-06 score=2.34 raw_score=2.35 eos_frac=0.9785 kl=0.509 return=2.314 response_length=33.66 adv_mean=-0.01784 adv_abs_mean=1.087 pg_loss=-0.01797 entropy=1.151 approxkl=0.01245 clipfrac=0.1084 ratio=1.003 time_rollout=25.59 time_update=64.48
+iteration=3 episodes=1536 lr=2.625e-06 score=2.493 raw_score=2.487 eos_frac=0.9883 kl=0.9855 return=2.444 response_length=32.66 adv_mean=-0.009023 adv_abs_mean=0.9704 pg_loss=-0.02524 entropy=1.115 approxkl=0.01072 clipfrac=0.1013 ratio=1.001 time_rollout=26.27 time_update=64.03
+iteration=4 episodes=2048 lr=2.437e-06 score=2.45 raw_score=2.467 eos_frac=0.9883 kl=1.425 return=2.378 response_length=33.15 adv_mean=-0.01111 adv_abs_mean=0.9464 pg_loss=-0.02194 entropy=1.135 approxkl=0.01038 clipfrac=0.09875 ratio=0.9996 time_rollout=25.56 time_update=63.65
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.06s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.06s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.59s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.59s/it]
+iteration=5 episodes=2560 lr=2.25e-06 score=2.532 raw_score=2.535 eos_frac=0.998 kl=2.037 return=2.43 response_length=32.84 adv_mean=-0.01208 adv_abs_mean=0.982 pg_loss=-0.02347 entropy=1.13 approxkl=0.01129 clipfrac=0.1072 ratio=1 time_rollout=25.34 time_update=63.67
+iteration=6 episodes=3072 lr=2.063e-06 score=2.838 raw_score=2.837 eos_frac=0.9844 kl=2.256 return=2.725 response_length=33.21 adv_mean=-0.01735 adv_abs_mean=0.9706 pg_loss=-0.01526 entropy=1.069 approxkl=0.01115 clipfrac=0.09776 ratio=1.001 time_rollout=25.62 time_update=63.97
+iteration=7 episodes=3584 lr=1.875e-06 score=2.736 raw_score=2.771 eos_frac=0.9902 kl=2.631 return=2.605 response_length=32.85 adv_mean=0.01547 adv_abs_mean=0.9417 pg_loss=-0.04733 entropy=1.057 approxkl=0.01042 clipfrac=0.09885 ratio=1.001 time_rollout=25.25 time_update=64.42
+iteration=8 episodes=4096 lr=1.687e-06 score=2.996 raw_score=3.016 eos_frac=0.9922 kl=3.419 return=2.825 response_length=32.58 adv_mean=-0.007032 adv_abs_mean=0.9346 pg_loss=-0.02228 entropy=1.058 approxkl=0.009504 clipfrac=0.08862 ratio=1.001 time_rollout=25.44 time_update=64.72
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.40s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.40s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.49s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.49s/it]
+iteration=9 episodes=4608 lr=1.5e-06 score=2.805 raw_score=2.822 eos_frac=0.9824 kl=3.865 return=2.612 response_length=32.79 adv_mean=-0.01948 adv_abs_mean=0.8958 pg_loss=-0.009805 entropy=1.098 approxkl=0.008977 clipfrac=0.08485 ratio=1.003 time_rollout=25.81 time_update=64.26
+iteration=10 episodes=5120 lr=1.313e-06 score=3.1 raw_score=3.128 eos_frac=0.9883 kl=4.071 return=2.897 response_length=33.05 adv_mean=0.00697 adv_abs_mean=0.8835 pg_loss=-0.03062 entropy=0.9816 approxkl=0.006405 clipfrac=0.06603 ratio=1.001 time_rollout=25.56 time_update=64.69
+iteration=11 episodes=5632 lr=1.125e-06 score=3.13 raw_score=3.152 eos_frac=0.9863 kl=4.504 return=2.905 response_length=33.3 adv_mean=-0.01392 adv_abs_mean=0.9052 pg_loss=-0.01327 entropy=0.9621 approxkl=0.006741 clipfrac=0.06894 ratio=1.001 time_rollout=25.31 time_update=63.96
+iteration=12 episodes=6144 lr=9.375e-07 score=3.408 raw_score=3.424 eos_frac=0.9863 kl=5.126 return=3.151 response_length=33.87 adv_mean=-0.01263 adv_abs_mean=0.8914 pg_loss=-0.008857 entropy=0.948 approxkl=0.004795 clipfrac=0.05042 ratio=0.9999 time_rollout=25.88 time_update=64.92
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.05s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.05s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.55s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.55s/it]
+iteration=13 episodes=6656 lr=7.5e-07 score=3.252 raw_score=3.32 eos_frac=0.9746 kl=5.436 return=2.98 response_length=34.49 adv_mean=-0.02433 adv_abs_mean=0.9704 pg_loss=-0.0003417 entropy=0.9702 approxkl=0.005868 clipfrac=0.05089 ratio=1.001 time_rollout=26.43 time_update=64.52
+iteration=14 episodes=7168 lr=5.625e-07 score=3.316 raw_score=3.371 eos_frac=0.9727 kl=5.77 return=3.028 response_length=34.38 adv_mean=-0.03998 adv_abs_mean=0.9952 pg_loss=0.01971 entropy=0.9437 approxkl=0.003937 clipfrac=0.0331 ratio=0.999 time_rollout=25.79 time_update=64.6
+iteration=15 episodes=7680 lr=3.75e-07 score=3.211 raw_score=3.224 eos_frac=0.9902 kl=5.985 return=2.912 response_length=34.55 adv_mean=0.01402 adv_abs_mean=0.894 pg_loss=-0.02465 entropy=0.9508 approxkl=0.00213 clipfrac=0.0228 ratio=1 time_rollout=25.75 time_update=64.71
+iteration=16 episodes=8192 lr=1.875e-07 score=3.537 raw_score=3.636 eos_frac=0.9746 kl=6.336 return=3.22 response_length=35.25 adv_mean=-0.04415 adv_abs_mean=0.9489 pg_loss=0.03665 entropy=0.9048 approxkl=0.001028 clipfrac=0.008518 ratio=1.001 time_rollout=25.53 time_update=65.02
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.07s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.07s/it]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.71s/it]Writing model shards: 100%|██████████| 1/1 [00:03<00:00,  3.71s/it]
+runs/rloo-s0 DONE after 16 iterations
+---------------------------------------
+Begin Slurm Epilog: Dec-03-2026 23:02:49
+Job ID:        7509650
+User ID:       sbuchanan38
+Account:       coc
+Job name:      igpt-rl
+Resources:     cpu=8,gres/gpu:a100=1,mem=64G,node=1
+Rsrc Used:     cput=03:54:40,vmem=0,walltime=00:29:20,mem=30443572K,energy_used=0
+Partition:     coc-gpu
+QOS:           coc-ice
+Nodes:         atl1-1-01-005-15-0
+---------------------------------------

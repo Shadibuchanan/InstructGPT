@@ -1,0 +1,29 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-08-2026 11:22:51
+Job ID:    7632547
+User ID:   sbuchanan38
+Account:   coc
+Job name:  cpu-eval-dr_grpo-s1-192
+Partition: coc-cpu
+QOS:       coc-ice
+---------------------------------------
+Using the latest cached version of the dataset since trl-lib/tldr couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /home/hice1/sbuchanan38/scratch/hf_cache/datasets/trl-lib___tldr/default/0.0.0/21233da376667088e6eb1ce4ce19ed832c2935d3 (last modified on Thu Dec  3 01:35:51 2026).
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights:   1%|          | 1/196 [00:06<19:52,  6.11s/it]Loading weights:   1%|          | 2/196 [00:06<08:22,  2.59s/it]Loading weights:  22%|██▏       | 44/196 [00:06<00:11, 13.32it/s]Loading weights:  29%|██▉       | 57/196 [00:06<00:08, 15.64it/s]Loading weights:  34%|███▎      | 66/196 [00:07<00:08, 14.91it/s]Loading weights:  37%|███▋      | 72/196 [00:07<00:07, 15.56it/s]Loading weights:  39%|███▉      | 77/196 [00:08<00:07, 16.96it/s]Loading weights:  42%|████▏     | 82/196 [00:08<00:06, 18.99it/s]Loading weights:  44%|████▍     | 86/196 [00:08<00:07, 14.63it/s]Loading weights:  47%|████▋     | 92/196 [00:08<00:05, 17.47it/s]Loading weights:  49%|████▉     | 96/196 [00:09<00:06, 15.83it/s]Loading weights:  51%|█████     | 99/196 [00:09<00:07, 13.60it/s]Loading weights:  55%|█████▌    | 108/196 [00:09<00:04, 18.44it/s]Loading weights:  57%|█████▋    | 111/196 [00:10<00:04, 17.74it/s]Loading weights:  59%|█████▉    | 116/196 [00:10<00:05, 15.76it/s]Loading weights:  61%|██████    | 120/196 [00:10<00:04, 15.80it/s]Loading weights:  62%|██████▏   | 122/196 [00:11<00:05, 13.56it/s]Loading weights:  65%|██████▌   | 128/196 [00:11<00:04, 14.72it/s]Loading weights:  67%|██████▋   | 132/196 [00:11<00:04, 14.80it/s]Loading weights:  71%|███████▏  | 140/196 [00:12<00:03, 14.97it/s]Loading weights:  73%|███████▎  | 144/196 [00:12<00:03, 14.50it/s]Loading weights:  74%|███████▍  | 146/196 [00:12<00:03, 12.92it/s]Loading weights:  80%|███████▉  | 156/196 [00:12<00:01, 20.13it/s]Loading weights:  81%|████████  | 159/196 [00:13<00:02, 16.40it/s]Loading weights:  84%|████████▎ | 164/196 [00:13<00:01, 20.41it/s]Loading weights:  86%|████████▌ | 168/196 [00:13<00:01, 18.45it/s]Loading weights:  87%|████████▋ | 171/196 [00:13<00:01, 19.83it/s]Loading weights:  90%|████████▉ | 176/196 [00:13<00:00, 24.36it/s]Loading weights:  92%|█████████▏| 180/196 [00:14<00:00, 20.66it/s]Loading weights:  93%|█████████▎| 183/196 [00:14<00:00, 17.29it/s]Loading weights:  98%|█████████▊| 192/196 [00:14<00:00, 27.56it/s]Loading weights: 100%|██████████| 196/196 [00:14<00:00, 13.38it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights: 100%|██████████| 196/196 [00:00<00:00, 27300.86it/s]
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 28841.65it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights:   1%|          | 1/196 [00:04<16:08,  4.97s/it]Loading weights:  22%|██▏       | 44/196 [00:05<00:12, 12.16it/s]Loading weights:  34%|███▎      | 66/196 [00:06<00:08, 15.24it/s]Loading weights:  40%|████      | 79/196 [00:06<00:07, 16.37it/s]Loading weights:  45%|████▍     | 88/196 [00:07<00:07, 15.19it/s]Loading weights:  49%|████▉     | 96/196 [00:07<00:05, 17.08it/s]Loading weights:  52%|█████▏    | 102/196 [00:07<00:05, 18.52it/s]Loading weights:  55%|█████▍    | 107/196 [00:08<00:04, 19.33it/s]Loading weights:  57%|█████▋    | 111/196 [00:08<00:05, 15.09it/s]Loading weights:  59%|█████▉    | 116/196 [00:08<00:04, 16.20it/s]Loading weights:  61%|██████    | 120/196 [00:09<00:05, 12.79it/s]Loading weights:  63%|██████▎   | 123/196 [00:09<00:05, 13.12it/s]Loading weights:  67%|██████▋   | 132/196 [00:09<00:03, 18.82it/s]Loading weights:  69%|██████▉   | 135/196 [00:10<00:03, 16.50it/s]Loading weights:  73%|███████▎  | 144/196 [00:10<00:02, 21.22it/s]Loading weights:  78%|███████▊  | 152/196 [00:10<00:02, 21.40it/s]Loading weights:  80%|███████▉  | 156/196 [00:11<00:02, 17.94it/s]Loading weights:  81%|████████  | 159/196 [00:11<00:01, 19.00it/s]Loading weights:  86%|████████▌ | 168/196 [00:11<00:01, 25.78it/s]Loading weights:  87%|████████▋ | 171/196 [00:11<00:01, 19.26it/s]Loading weights:  92%|█████████▏| 180/196 [00:12<00:00, 22.38it/s]Loading weights:  96%|█████████▌| 188/196 [00:12<00:00, 20.89it/s]Loading weights:  98%|█████████▊| 192/196 [00:12<00:00, 21.55it/s]Loading weights: 100%|██████████| 196/196 [00:12<00:00, 15.45it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPTNeoXTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+dr_grpo-s1 iteration 192: gold 7.386 win 0.773 kl 25.648
+---------------------------------------
+Begin Slurm Epilog: Dec-08-2026 11:59:11
+Job ID:        7632547
+User ID:       sbuchanan38
+Account:       coc
+Job name:      cpu-eval-dr_grpo-s1-192
+Resources:     cpu=24,mem=96G,node=1
+Rsrc Used:     cput=14:32:00,vmem=0,walltime=00:36:20,mem=45947280K,energy_used=0
+Partition:     coc-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-007-24-2
+---------------------------------------

@@ -1,0 +1,29 @@
+---------------------------------------
+Begin Slurm Prolog: Dec-07-2026 02:47:29
+Job ID:    7606179
+User ID:   sbuchanan38
+Account:   coc
+Job name:  cpu-eval-rloo-s0-4
+Partition: coc-cpu
+QOS:       coc-ice
+---------------------------------------
+Using the latest cached version of the dataset since trl-lib/tldr couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /home/hice1/sbuchanan38/scratch/hf_cache/datasets/trl-lib___tldr/default/0.0.0/21233da376667088e6eb1ce4ce19ed832c2935d3 (last modified on Thu Dec  3 01:35:51 2026).
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights:   1%|          | 1/196 [00:01<03:49,  1.18s/it]Loading weights:  29%|██▊       | 56/196 [00:01<00:02, 57.21it/s]Loading weights:  40%|███▉      | 78/196 [00:01<00:01, 64.44it/s]Loading weights:  48%|████▊     | 94/196 [00:01<00:01, 71.99it/s]Loading weights:  55%|█████▌    | 108/196 [00:01<00:01, 70.83it/s]Loading weights:  61%|██████    | 120/196 [00:02<00:01, 72.12it/s]Loading weights:  67%|██████▋   | 132/196 [00:02<00:00, 72.15it/s]Loading weights:  73%|███████▎  | 144/196 [00:02<00:00, 79.52it/s]Loading weights:  80%|███████▉  | 156/196 [00:02<00:00, 76.86it/s]Loading weights:  86%|████████▌ | 168/196 [00:02<00:00, 75.98it/s]Loading weights:  92%|█████████▏| 180/196 [00:02<00:00, 84.12it/s]Loading weights:  98%|█████████▊| 192/196 [00:02<00:00, 84.36it/s]Loading weights: 100%|██████████| 196/196 [00:02<00:00, 66.13it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights: 100%|██████████| 196/196 [00:00<00:00, 27477.89it/s]
+Loading weights:   0%|          | 0/388 [00:00<?, ?it/s]Loading weights: 100%|██████████| 388/388 [00:00<00:00, 28869.79it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s]Loading weights:   1%|          | 1/196 [00:05<16:25,  5.06s/it]Loading weights:  24%|██▍       | 48/196 [00:05<00:12, 12.26it/s]Loading weights:  29%|██▊       | 56/196 [00:05<00:09, 14.54it/s]Loading weights:  33%|███▎      | 64/196 [00:05<00:08, 15.02it/s]Loading weights:  37%|███▋      | 72/196 [00:06<00:07, 16.74it/s]Loading weights:  41%|████      | 80/196 [00:06<00:06, 18.03it/s]Loading weights:  43%|████▎     | 84/196 [00:06<00:05, 18.92it/s]Loading weights:  45%|████▍     | 88/196 [00:06<00:05, 19.60it/s]Loading weights:  49%|████▉     | 96/196 [00:07<00:04, 23.89it/s]Loading weights:  51%|█████     | 100/196 [00:07<00:03, 24.03it/s]Loading weights:  53%|█████▎    | 104/196 [00:07<00:03, 24.49it/s]Loading weights:  55%|█████▌    | 108/196 [00:07<00:03, 22.55it/s]Loading weights:  59%|█████▉    | 116/196 [00:08<00:03, 20.33it/s]Loading weights:  61%|██████    | 120/196 [00:08<00:04, 18.44it/s]Loading weights:  63%|██████▎   | 123/196 [00:08<00:03, 18.70it/s]Loading weights:  65%|██████▌   | 128/196 [00:08<00:03, 21.39it/s]Loading weights:  67%|██████▋   | 132/196 [00:09<00:04, 15.95it/s]Loading weights:  73%|███████▎  | 144/196 [00:09<00:02, 25.97it/s]Loading weights:  76%|███████▌  | 148/196 [00:09<00:02, 23.06it/s]Loading weights:  80%|███████▉  | 156/196 [00:09<00:01, 24.33it/s]Loading weights:  84%|████████▎ | 164/196 [00:10<00:01, 25.30it/s]Loading weights:  86%|████████▌ | 168/196 [00:10<00:01, 22.25it/s]Loading weights:  90%|████████▉ | 176/196 [00:10<00:00, 29.42it/s]Loading weights:  92%|█████████▏| 180/196 [00:10<00:00, 26.84it/s]Loading weights:  94%|█████████▍| 184/196 [00:11<00:00, 24.40it/s]Loading weights:  98%|█████████▊| 192/196 [00:11<00:00, 28.06it/s]Loading weights: 100%|██████████| 196/196 [00:11<00:00, 17.36it/s]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer GPTNeoXTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+rloo-s0 iteration 4: gold 4.629 win 0.262 kl 1.542
+---------------------------------------
+Begin Slurm Epilog: Dec-07-2026 03:20:52
+Job ID:        7606179
+User ID:       sbuchanan38
+Account:       coc
+Job name:      cpu-eval-rloo-s0-4
+Resources:     cpu=24,mem=96G,node=1
+Rsrc Used:     cput=13:21:12,vmem=0,walltime=00:33:23,mem=30703364K,energy_used=0
+Partition:     coc-cpu
+QOS:           coc-ice
+Nodes:         atl1-1-03-007-22-2
+---------------------------------------

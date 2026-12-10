@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+runs/
+logs/
+wandb/
+outputs/
+*.pt
+*.safetensors
+.env
